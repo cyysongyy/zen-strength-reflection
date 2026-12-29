@@ -222,6 +222,8 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 .status.ok{color:var(--green)}
 .status.err{color:var(--danger)}
 .toast{position:fixed;left:0;right:0;margin:0 auto;width:fit-content;max-width:88vw;bottom:96px;background:var(--fill-h);color:#fff;padding:11px 20px;border-radius:999px;font-size:14px;z-index:80;box-shadow:0 8px 24px rgba(0,0,0,.25);animation:fade .3s}
+.notice{margin:18px 0 12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--field);font-size:13px;line-height:1.7;color:var(--ink);text-align:left}
+.site-foot{text-align:center;font-size:12px;color:var(--ink);padding:4px 8px 0}
 .footer-note{text-align:center;font-size:12px;color:var(--muted2);margin-top:8px}
 
 /* ---------- tension, help, suggestions ---------- */
@@ -373,6 +375,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
         <a href="tel:1980"><strong>1980</strong><span>張老師<br><span class="small">週一至週六 9:00 到 21:30、週日 9:00 到 17:00，中午與傍晚休息</span></span></a>
       </div>
       </details>
+      <p class="notice">本頁為個人學習與概念示範，非官方產品，<b>未獲作者及出版社授權</b>，不作商業用途。五階架構、內在原型與相關說法整理自范俊娟《鬆弛感》，尚未與原書逐句比對；書名及原書內容之權利屬原權利人所有。依情緒提供的內建建議與感官練習，為本工具另外編寫。</p>
       <p class="footer-note">
         資料來源：范俊娟《鬆弛感：當你內心有力量，才可以不討好、不內耗、不焦慮、不再委屈自己》（資深心理諮商師）。<br>
         本工具僅供自我省思與情緒整理，<b>非醫療或心理諮商服務，不能取代專業協助</b>。若你正經歷嚴重的情緒困擾，請尋求身心科醫師或心理師。<br>
@@ -720,6 +723,8 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
     </div>
   </section>
 
+  <!-- on every page; the home page also carries the full wording -->
+  <footer class="site-foot">個人學習與概念示範，非官方產品，未獲《鬆弛感》作者及出版社授權，不作商業用途。</footer>
 </main><!-- /wrap -->
 
 <!-- ===================== BOTTOM NAV ===================== -->
@@ -1688,6 +1693,7 @@ function journalText(){
   if(S.summary) out+=`\n【鬆弛小結】\n${S.summary}\n`;
   out+=`\n${'='.repeat(30)}\n「當你不再向外索取，由內而外的力量，將讓你勢不可擋。」\n\n`;
   out+=`資料來源：范俊娟《鬆弛感：當你內心有力量，才可以不討好、不內耗、不焦慮、不再委屈自己》。\n`;
+  out+=`授權標示：本工具為個人學習與概念示範，非官方產品，未獲作者及出版社授權，不作商業用途。\n`;
   out+=`免責聲明：本手記僅供自我省思，非醫療或心理諮商服務，不能取代專業協助。若正經歷嚴重情緒困擾，請尋求身心科醫師或心理師。\n`;
   return out;
 }
