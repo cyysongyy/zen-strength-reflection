@@ -1,3 +1,6 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>鬆弛感・內在重建｜越放鬆，越強大</title>
@@ -226,6 +229,8 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
   border:1px dashed var(--green-l);font-family:var(--serif);font-size:19px;color:var(--green-d);line-height:1.6}
 @media (prefers-reduced-motion:reduce){.qcircle,.qcircle.in,.qcircle.out{transition:none}.breath.run{animation:none}}
 </style>
+</head>
+<body>
 
 <!-- ===================== TOP BAR ===================== -->
 <div class="topbar">
@@ -490,6 +495,8 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
         <input type="text" id="st3_emo" placeholder="憤怒、焦慮、委屈…"></label>
       <label class="fld"><span class="q">想法（我心裡冒出的念頭）</span>
         <input type="text" id="st3_thought" placeholder="把念頭寫下來，它就不再是你"></label>
+      <label class="fld"><span class="q">把情緒和「我這個人」分開，改說一句</span>
+        <input type="text" id="st3_reframe" placeholder="例如：我現在感到委屈，但委屈不是全部的我。"></label>
 
       <div class="q">暫停閥門：關閉情緒電台</div>
       <p class="hint">最直接的方法就是行動。起身做 5 分鐘的身體活動，情緒會開始轉向。</p>
@@ -631,17 +638,17 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
 
     <div class="divider"></div>
 
-    <div class="set-row"><label>Google Gemini API Key</label><input type="text" id="k_gemini" placeholder="AIza..."></div>
-    <div class="set-row"><label>模型</label><input type="text" id="m_gemini" placeholder="gemini-2.0-flash"></div>
+    <div class="set-row"><label>Google Gemini API Key</label><input type="password" autocomplete="off" id="k_gemini" placeholder="AIza..."></div>
+    <div class="set-row"><label>模型</label><input type="text" id="m_gemini" placeholder="gemini-3.8-flash"></div>
 
-    <div class="set-row"><label>OpenAI (ChatGPT) API Key</label><input type="text" id="k_openai" placeholder="sk-..."></div>
-    <div class="set-row"><label>模型</label><input type="text" id="m_openai" placeholder="gpt-4o-mini"></div>
+    <div class="set-row"><label>OpenAI (ChatGPT) API Key</label><input type="password" autocomplete="off" id="k_openai" placeholder="sk-..."></div>
+    <div class="set-row"><label>模型</label><input type="text" id="m_openai" placeholder="gpt-6-luna"></div>
 
-    <div class="set-row"><label>NVIDIA API Key</label><input type="text" id="k_nvidia" placeholder="nvapi-..."></div>
-    <div class="set-row"><label>模型</label><input type="text" id="m_nvidia" placeholder="meta/llama-3.1-70b-instruct"></div>
+    <div class="set-row"><label>NVIDIA API Key</label><input type="password" autocomplete="off" id="k_nvidia" placeholder="nvapi-..."></div>
+    <div class="set-row"><label>模型</label><input type="text" id="m_nvidia" placeholder="meta/llama-3.3-70b-instruct"></div>
 
-    <div class="set-row"><label>Anthropic (Claude) API Key</label><input type="text" id="k_claude" placeholder="sk-ant-..."></div>
-    <div class="set-row"><label>模型</label><input type="text" id="m_claude" placeholder="claude-3-5-sonnet-latest"></div>
+    <div class="set-row"><label>Anthropic (Claude) API Key</label><input type="password" autocomplete="off" id="k_claude" placeholder="sk-ant-..."></div>
+    <div class="set-row"><label>模型</label><input type="text" id="m_claude" placeholder="claude-sonnet-5-6"></div>
 
     <div class="divider"></div>
     <div class="set-row"><label>雲端儲存網址（Google Apps Script Web App URL）</label><input type="text" id="k_gas" placeholder="https://script.google.com/macros/s/…/exec"></div>
@@ -696,29 +703,61 @@ const ARCHETYPES = [
 /* ---------- state ---------- */
 const BLANK = ()=>({
   id:'zsb_'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),
+  step:0, done:false,
   createdAt:new Date().toISOString(), updatedAt:null,
   mode:'deep',
   event:{situation:'',emotions:[],body:''},
-  locate:{inner:50,outer:50,archetype:''},
+  locate:{inner:50,outer:50,archetype:'',set:false},
   st1:{script:'',new:'',mindDone:false},
-  st2:{mother:50,father:50,feel:'',aim:''},
-  st3:{stim:'',emo:'',thought:'',valveDone:false,praise:''},
+  st2:{mother:50,father:50,feel:'',aim:'',set:false},
+  st3:{stim:'',emo:'',thought:'',reframe:'',valveDone:false,praise:''},
   st4:{label:'',source:'',purpose:'',reframe:''},
   st5:{need:'',share:'',respond:''},
-  ex:{anti:'',mistake:'',desire:50,reason:50,boundary:''},
+  ex:{anti:'',mistake:'',desire:50,reason:50,boundary:'',set:false},
   ai:{}, summary:''
 });
 let S = BLANK();
 
+/* Read a stored 手記 into today's shape. Older ones lack newer fields, and an
+   imported file could hold anything, so only values of the right type pass. */
+function normalize(saved){
+  const merge=(d,s)=>{
+    for(const k of Object.keys(d)){
+      const v=s[k];
+      if(v===undefined||v===null) continue;
+      if(k==='ai'){ if(typeof v==='object'&&!Array.isArray(v)) d.ai={...v}; }
+      else if(Array.isArray(d[k])){ if(Array.isArray(v)) d[k]=v.map(String); }
+      else if(d[k]&&typeof d[k]==='object'){ if(typeof v==='object') merge(d[k],v); }
+      else if(d[k]===null||typeof v===typeof d[k]) d[k]=v;
+    }
+    return d;
+  };
+  const o=merge(BLANK(),saved||{});
+  // before `set` existed, a slider moved off the middle was the only sign of use
+  const moved=(a,b)=>a!==50||b!==50;
+  o.locate.set=o.locate.set||moved(o.locate.inner,o.locate.outer);
+  o.st2.set=o.st2.set||moved(o.st2.mother,o.st2.father);
+  o.ex.set=o.ex.set||moved(o.ex.desire,o.ex.reason);
+  return o;
+}
+
 const SETTINGS_DEFAULT = {
   provider:'gemini',
-  gemini:{key:'',model:'gemini-2.0-flash'},
-  openai:{key:'',model:'gpt-4o-mini'},
-  nvidia:{key:'',model:'meta/llama-3.1-70b-instruct'},
-  claude:{key:'',model:'claude-3-5-sonnet-latest'},
+  gemini:{key:'',model:'gemini-3.8-flash'},
+  openai:{key:'',model:'gpt-6-luna'},
+  nvidia:{key:'',model:'meta/llama-3.3-70b-instruct'},
+  claude:{key:'',model:'claude-sonnet-5-6'},
   gas:''
 };
+/* Defaults this app used to save. The services have retired them (or are about
+   to), so a stored copy is moved to the current default. */
+const RETIRED_MODELS=['gemini-2.0-flash','gpt-4o-mini','claude-3-5-sonnet-latest'];
 let CFG = load('zsb_settings', SETTINGS_DEFAULT);
+
+['gemini','openai','nvidia','claude'].forEach(p=>{
+  CFG[p]={...SETTINGS_DEFAULT[p],...CFG[p]};
+  if(!CFG[p].model||RETIRED_MODELS.includes(CFG[p].model)) CFG[p].model=SETTINGS_DEFAULT[p].model;
+});
 
 function load(k,def){try{const v=JSON.parse(localStorage.getItem(k));return v?{...def,...v}:structuredClone(def);}catch(e){return structuredClone(def);}}
 /* ---------- session store ----------
@@ -732,11 +771,9 @@ const MAX_SESSIONS=200;
 
 function sessionHasContent(s){
   if(!s||typeof s!=='object') return false;
-  const e=s.event||{}, st1=s.st1||{}, st2=s.st2||{}, st3=s.st3||{},
-        st4=s.st4||{}, st5=s.st5||{}, ex=s.ex||{};
-  return Boolean(e.situation||e.body||(Array.isArray(e.emotions)&&e.emotions.length)||
-    st1.new||st2.feel||st2.aim||st3.thought||st3.praise||
-    st4.reframe||st5.respond||ex.boundary||s.summary);
+  const o=normalize(s), txt=x=>Object.values(x).some(v=>typeof v==='string'?v.trim():Array.isArray(v)&&v.length);
+  return Boolean(txt(o.event)||txt(o.locate)||txt(o.st1)||txt(o.st2)||txt(o.st3)||txt(o.st4)||txt(o.st5)||txt(o.ex)||
+    o.locate.set||o.st2.set||o.ex.set||o.st1.mindDone||o.summary);
 }
 function loadSessions(){
   try{const v=JSON.parse(localStorage.getItem(SESSIONS_KEY));return Array.isArray(v)?v.filter(Boolean):[];}
@@ -768,11 +805,28 @@ function migrateSessions(){
   }catch(e){}
 }
 
+/* Filling the form from a stored 手記 must not count as writing one: that is how
+   opening the page used to replace the last session with a blank. */
+let hydrating=false, lastSnap='';
+const snap=s=>JSON.stringify({...s,updatedAt:0,step:0,done:0});
 function persist(){
-  S.updatedAt=new Date().toISOString();
-  localStorage.setItem('zsb_session',JSON.stringify(S));
+  if(hydrating) return;
+  if(!sessionHasContent(S)){ removeSession(S.id); return; }
+  const now=snap(S);
+  if(now!==lastSnap||!S.updatedAt) S.updatedAt=new Date().toISOString();   // just looking keeps the date
+  lastSnap=now;
   upsertSession(S);
+  try{localStorage.setItem('zsb_session',JSON.stringify(S));}catch(e){}
 }
+function removeSession(id){
+  const list=loadSessions(), rest=list.filter(x=>x.id!==id);
+  if(rest.length!==list.length){ if(rest.length) saveSessions(rest); else localStorage.removeItem(SESSIONS_KEY); }
+  const c=currentStored(); if(c&&c.id===id) localStorage.removeItem('zsb_session');
+}
+function currentStored(){
+  try{const v=JSON.parse(localStorage.getItem('zsb_session'));return sessionHasContent(v)?v:null;}catch(e){return null;}
+}
+function useSession(s){ S=s; lastSnap=snap(S); }
 function persistCfg(){localStorage.setItem('zsb_settings',JSON.stringify(CFG));}
 
 /* ---------- build dynamic UI ---------- */
@@ -826,14 +880,17 @@ function paintBreath(){
 function startBreath(){
   if(br.iv) return;
   if(br.t>=BREATH_SECS) br.t=0;
+  const base=Date.now()-br.t*1000;   // follow the clock: background tabs slow intervals down
   $('#qPause').textContent='暫停';
   // let the hidden→shown screen render first so the circle actually animates
   setTimeout(paintBreath,60);
   br.iv=setInterval(()=>{
-    br.t++;
+    const t=Math.floor((Date.now()-base)/1000);
+    if(t===br.t) return;
+    br.t=t;
     if(br.t>=BREATH_SECS){ stopBreath(); breathDone(); return; }
     paintBreath();
-  },1000);
+  },200);
 }
 function stopBreath(paused){
   clearInterval(br.iv); br.iv=null;
@@ -844,7 +901,7 @@ function breathDone(){
   $('#qCircle').classList.remove('in','out');
   $('#qCue').textContent='做得很好'; $('#qTime').textContent='一分鐘完成 ✓';
   $('#qPause').textContent='再一分鐘';
-  setTimeout(()=>{ if(flow==='quick'&&cur().screens[stepIndex]==='s-q2') goStep(stepIndex+1); },1600);
+  setTimeout(()=>{ if(flow==='quick'&&!br.iv&&cur().screens[stepIndex]==='s-q2'&&!$('#s-q2').classList.contains('hidden')) goStep(stepIndex+1); },1600);
 }
 function setSentence(v){
   S.st1.new=v; if(v) S.st1.script='walker';
@@ -866,19 +923,20 @@ async function quickAI(){
   try{
     const raw=await askRawAI(
       `請依我的狀況，寫一句溫柔、第一人稱、20 字以內的「鬆弛之語」，幫我把情緒和「我這個人」分開，從「掙扎無用」轉成「這只是一段路」。只回傳這一句話，不要引號、不要說明。\n事件：${e.situation||'（沒說）'}\n情緒：${(e.emotions||[]).join('、')||'（沒說）'}`,
-      SYS, 120);
+      SYS);
     setSentence(String(raw).trim().replace(/^["「『]|["」』]$/g,''));
   }catch(err){ toast('AI 暫時無法使用，先選一句吧'); }
   finally{ btn.disabled=false; btn.innerHTML=orig; }
 }
 function renderQuickDone(){
+  // a sentence nobody chose is offered, but not written into the 手記 as theirs
   const s=(S.st1.new||'').trim()||PHRASES[0];
-  if(!S.st1.new) S.st1.new=s;
   $('#qTake').textContent='「'+s+'」';
   persist();
 }
 function startFlow(name){
-  flow=name; S.mode=name; maxReached=0;
+  flow=name; S.mode=name; S.done=false; maxReached=0;
+  timers.forEach(t=>t.reset());
   buildRail(); hydrate(); goStep(0);
 }
 function ensureEmotionChip(name){
@@ -915,23 +973,31 @@ function buildArchetypes(){
 }
 
 /* ---------- AI helper panels ---------- */
+const aiPanels=[];
 function mountAI(containerId, stageKey, label){
   const c=$('#'+containerId); if(!c) return;
   c.innerHTML=`<button class="ai-btn" type="button">🌿 ${label||'請 AI 陪我想一想'}</button><div class="ai-out hidden"></div>`;
   const btn=$('.ai-btn',c), out=$('.ai-out',c);
+  aiPanels.push(()=>{
+    const t=S.ai[stageKey];
+    out.classList.toggle('hidden',!t);
+    out.innerHTML=t?`<div class="who">AI 陪伴</div>${escapeHtml(t)}`:'';
+  });
   btn.onclick=async()=>{
+    const mine=S;   // the answer belongs to this 手記, even if another is open when it lands
     out.classList.remove('hidden');
     out.innerHTML=`<div class="who">AI 陪伴</div><div class="ai-loading dots-anim">正在陪你想</div>`;
     btn.disabled=true;
     try{
       const txt=await askAI(stageKey);
+      if(S!==mine) return;
       S.ai[stageKey]=txt; persist();
       out.innerHTML=`<div class="who">AI 陪伴 · ${providerName(CFG.provider)}</div>${escapeHtml(txt)}`;
     }catch(err){
+      if(S!==mine) return;
       out.innerHTML=`<div class="who">連線問題</div>${escapeHtml(err.message||String(err))}\n\n請點右上角 ⚙ 檢查金鑰，或稍後再試。`;
     }finally{btn.disabled=false;}
   };
-  if(S.ai[stageKey]){out.classList.remove('hidden');out.innerHTML=`<div class="who">AI 陪伴</div>${escapeHtml(S.ai[stageKey])}`;}
 }
 
 /* ---------- AI providers ---------- */
@@ -955,28 +1021,34 @@ function stagePrompt(k){
   return map[k]||base;
 }
 
-async function askRawAI(prompt, system, maxTokens){
+/* Current models think before they answer, and that thinking counts towards the
+   output limit. A tight limit comes back empty, so length is set in the prompt. */
+const MAX_OUT=4000;
+async function askRawAI(prompt, system){
   const order=[CFG.provider, ...['gemini','openai','nvidia','claude'].filter(p=>p!==CFG.provider)]
               .filter(p=>CFG[p] && CFG[p].key);
   if(order.length===0) throw new Error('尚未設定任何 AI 金鑰。請點右上角 ⚙ 填入至少一組。');
   let lastErr;
   for(const p of order){
-    try{ return await CALL[p](prompt, system, maxTokens||400); }
-    catch(e){ lastErr=e; }
+    try{
+      const txt=((await CALL[p](prompt, system, MAX_OUT))||'').trim();
+      if(!txt) throw new Error(providerName(p)+'：沒有收到內容');
+      return txt;
+    }catch(e){ lastErr=e; }
   }
-  throw lastErr||new Error('所有 AI 服務皆呼叫失敗。');
+  throw lastErr;
 }
 async function askAI(stageKey){ return askRawAI(stagePrompt(stageKey), SYS); }
 
 const CALL={
   async gemini(prompt,system,maxTokens){
     const {key,model}=CFG.gemini;
-    const url=`https://generativelanguage.googleapis.com/v1beta/models/${model||'gemini-2.0-flash'}:generateContent?key=${encodeURIComponent(key)}`;
-    const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({system_instruction:{parts:[{text:system}]},contents:[{role:'user',parts:[{text:prompt}]}],generationConfig:{temperature:.8,maxOutputTokens:maxTokens}})});
+    const url=`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+    const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},
+      body:JSON.stringify({system_instruction:{parts:[{text:system}]},contents:[{role:'user',parts:[{text:prompt}]}],generationConfig:{maxOutputTokens:maxTokens}})});
     if(!r.ok) throw new Error('Gemini：'+(await r.text()).slice(0,180));
     const d=await r.json();
-    return (d.candidates?.[0]?.content?.parts?.map(x=>x.text).join('')||'').trim()||'（沒有收到內容）';
+    return (d.candidates?.[0]?.content?.parts?.filter(x=>!x.thought).map(x=>x.text||'').join('')||'');
   },
   async openai(prompt,system,maxTokens){ return openaiLike('https://api.openai.com/v1/chat/completions',CFG.openai,prompt,system,maxTokens,'ChatGPT'); },
   async nvidia(prompt,system,maxTokens){ return openaiLike('https://integrate.api.nvidia.com/v1/chat/completions',CFG.nvidia,prompt,system,maxTokens,'NVIDIA'); },
@@ -984,18 +1056,21 @@ const CALL={
     const {key,model}=CFG.claude;
     const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',
       headers:{'Content-Type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
-      body:JSON.stringify({model:model||'claude-3-5-sonnet-latest',max_tokens:maxTokens,system:system,messages:[{role:'user',content:prompt}]})});
+      body:JSON.stringify({model,max_tokens:maxTokens,system,
+        ...(/^claude-(opus|sonnet|haiku|fable)-5/.test(model)?{output_config:{effort:'low'}}:{}),messages:[{role:'user',content:prompt}]})});
     if(!r.ok) throw new Error('Claude：'+(await r.text()).slice(0,180));
     const d=await r.json();
-    return (d.content?.map(x=>x.text).join('')||'').trim()||'（沒有收到內容）';
+    if(d.stop_reason==='refusal') throw new Error('Claude：這次沒有辦法回應');
+    return d.content?.filter(x=>x.type==='text').map(x=>x.text).join('')||'';
   }
 };
 async function openaiLike(url,conf,prompt,system,maxTokens,name){
   const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+conf.key},
-    body:JSON.stringify({model:conf.model,temperature:.8,max_tokens:maxTokens,messages:[{role:'system',content:system},{role:'user',content:prompt}]})});
+    body:JSON.stringify({model:conf.model,
+      ...(name==='ChatGPT'?{max_completion_tokens:maxTokens}:{max_tokens:maxTokens}),messages:[{role:'system',content:system},{role:'user',content:prompt}]})});
   if(!r.ok) throw new Error(name+'：'+(await r.text()).slice(0,180));
   const d=await r.json();
-  return (d.choices?.[0]?.message?.content||'').trim()||'（沒有收到內容）';
+  return d.choices?.[0]?.message?.content||'';
 }
 
 /* ---------- emotion auto-detection ---------- */
@@ -1007,7 +1082,7 @@ async function detectEmotions(){
   try{
     const raw=await askRawAI(
       `請閱讀這段事件描述，判斷當事人此刻可能有的情緒。只回傳一個 JSON 陣列，內含 2～5 個繁體中文情緒詞（每個 2～4 字），除了 JSON 陣列外不要任何文字。\n描述：「${text}」`,
-      '你是情緒辨識助手，只輸出 JSON 陣列，例如 ["焦慮","委屈","無力"]。', 80);
+      '你是情緒辨識助手，只輸出 JSON 陣列，例如 ["焦慮","委屈","無力"]。');
     const list=parseEmoList(raw);
     if(list.length===0) toast('沒偵測到明確情緒，請手動選');
     else { list.forEach(selectEmotion); toast('已標出 '+list.length+' 種情緒，可再增減'); }
@@ -1029,7 +1104,7 @@ async function generateOneClick(){
   out.innerHTML=`<div class="ai-out"><div class="who">一鍵鬆弛建議</div><div class="ai-loading dots-anim">正在依「劇本 → 角色 → 語言」架構產生建議</div></div>`;
   try{
     const prompt=`使用者遇到一件讓自己緊繃的事。請依「鬆弛感」內在重建架構，一次給出具體、溫柔、可操作的建議。\n\n【事件】${e.situation}\n【情緒】${(e.emotions||[]).join('、')||'（未填）'}\n【身體感受】${e.body||'（未填）'}\n\n只回傳 JSON（不要 markdown、不要多餘文字），每個欄位用繁體中文、簡短口語：\n{\n "script":{"positive":"把可能的『囚徒劇本(掙扎無用)』改寫成一句正向的『行者劇本』","why":"一句話說明為什麼這樣看更鬆弛"},\n "roles":{"supplement":"母親(感性) 或 父親(規則)，二選一，指出較需要補的一邊","suggestion":"對應的一個具體小建議","question":"一個棋手覺察提問，幫他看見行為背後的目的"},\n "language":{"stimulus":"把事件濃縮成一句客觀刺激","emotion":"主要情緒","thought":"自動冒出的想法","reframe":"把情緒與『我這個人』分開的一句話"}\n}`;
-    const raw=await askRawAI(prompt, SYS+'\n本次只輸出一個 JSON 物件，不要加任何說明或 markdown 標記。', 800);
+    const raw=await askRawAI(prompt, SYS+'\n本次只輸出一個 JSON 物件，不要加任何說明或 markdown 標記。');
     const data=parseOneClick(raw);
     if(!data){ out.innerHTML=`<div class="ai-out"><div class="who">建議</div>${escapeHtml(raw)}</div>`; }
     else { S.ai.oneclick=data; persist(); renderOneClick(data); }
@@ -1072,12 +1147,14 @@ function renderOneClick(d){
 }
 function applyOneClick(d){
   const sc=d.script||{}, la=d.language||{};
-  if(sc.positive){ S.st1.new=sc.positive; S.st1.script='walker'; }
-  if(la.stimulus) S.st3.stim=la.stimulus;
-  if(la.emotion)  S.st3.emo=la.emotion;
-  if(la.thought)  S.st3.thought=la.thought;
+  let n=0;
+  // only fill what is still blank: the person's own words are never replaced
+  const fill=(o,k,v)=>{ if(v&&!(o[k]||'').trim()){ o[k]=String(v); n++; } };
+  fill(S.st1,'new',sc.positive); if(S.st1.new&&!S.st1.script) S.st1.script='walker';
+  fill(S.st3,'stim',la.stimulus); fill(S.st3,'emo',la.emotion);
+  fill(S.st3,'thought',la.thought); fill(S.st3,'reframe',la.reframe);
   persist(); hydrate();
-  toast('建議已套用到第 1、3 階段，可再自行修改');
+  toast(n?'已填入第 1、3 階的空白處，可再修改':'這幾格你都寫好了，沒有更動');
 }
 
 /* ---------- navigation ---------- */
@@ -1096,6 +1173,9 @@ function goStep(i){
   paintRail();
   $('#btnPrev').style.visibility = stepIndex===0?'hidden':'visible';
   const last = stepIndex===screens.length-1;
+  S.step=stepIndex; if(last) S.done=true;
+  timers.forEach(t=>t.pause());
+  if(id==='s-stage3') prefillStage3();
   if(flow==='quick'){
     $('#navbar').classList.toggle('hidden', last);
     $('#btnNext').textContent = ['開始呼吸 →','下一步 →','完成 ✓'][stepIndex]||'下一步 →';
@@ -1109,14 +1189,21 @@ function goStep(i){
   if(id==='s-journal') renderJournal();
   persist();
 }
+/* Carry the event into 刺激／情緒, and keep it, so the 手記 shows what the screen showed. */
+function prefillStage3(){
+  if(!S.st3.stim) S.st3.stim=S.event.situation.replace(/\s+/g,' ').trim();
+  if(!S.st3.emo) S.st3.emo=S.event.emotions.join('、');
+  $('#st3_stim').value=S.st3.stim; $('#st3_emo').value=S.st3.emo;
+}
 function goWelcome(){
   if(br.iv) stopBreath(true);
+  timers.forEach(t=>t.pause());
   $$('.screen').forEach(s=>s.classList.add('hidden'));
   $('#s-welcome').classList.remove('hidden');
   $('#navbar').classList.add('hidden');
   $$('#rail .rail-step').forEach(el=>el.classList.remove('active','done'));
   window.scrollTo({top:0,behavior:'smooth'});
-  if(localStorage.getItem('zsb_session')) $('#resumeWrap').classList.remove('hidden');
+  const c=currentStored(); $('#resumeWrap').classList.toggle('hidden',!c||normalize(c).done);
   renderPast();
 }
 
@@ -1140,39 +1227,46 @@ function renderPast(){
 function openSession(id){
   const found=loadSessions().find(x=>x.id===id);
   if(!found) return;
-  S={...BLANK(),...found};
+  useSession(normalize(found));
   resumeCurrent(true);
 }
 function resumeCurrent(review){
   flow = S.mode==='quick' ? 'quick' : 'deep';
   br.t = S.st1.mindDone ? BREATH_SECS : 0;
-  buildRail(); persist(); hydrate();
-  maxReached=cur().screens.length-1;
-  // a finished quick session opens on its takeaway; everything else from the top
-  goStep(flow==='quick'&&review&&S.st1.new ? maxReached : 0);
+  timers.forEach(t=>t.reset());
+  buildRail(); hydrate();
+  const last=cur().screens.length-1, at=review?last:S.step;
+  maxReached=review||S.done?last:at;
+  goStep(at);   // reading back opens on the finished page; carrying on opens where they stopped
 }
 
 /* ---------- hydrate inputs from state ---------- */
 function hydrate(){
+  hydrating=true;
+  aiPanels.forEach(p=>p());
+  $('#cloudStatus').textContent=''; $('#summaryOut').classList.add('hidden');
   $('#ev_situation').value=S.event.situation;
   $('#q_situation').value=S.event.situation;
   $('#q_sentence').value=S.st1.new;
   $$('#qPhrases .phrase').forEach(b=>b.classList.toggle('on',b.textContent===S.st1.new));
   $('#ev_body').value=S.event.body;
   buildEmotions();
-  if(S.ai&&S.ai.oneclick) renderOneClick(S.ai.oneclick);
+  $('#oneclickOut').innerHTML=''; if(S.ai.oneclick) renderOneClick(S.ai.oneclick);
   $('#s_inner').value=S.locate.inner; $('#s_outer').value=S.locate.outer; updateMatrix();
   $$('#archetypes .opt').forEach(x=>x.classList.toggle('on',x.dataset.k===S.locate.archetype));
-  if(S.locate.archetype){const a=ARCHETYPES.find(a=>a.k===S.locate.archetype);$('#arche_rx').classList.remove('hidden');$('#arche_rx').innerHTML=`<div class="who">你的處方</div>${a.rx}`;}
+  const arche=ARCHETYPES.find(a=>a.k===S.locate.archetype);
+  $('#arche_rx').classList.toggle('hidden',!arche);
+  $('#arche_rx').innerHTML=arche?`<div class="who">你的處方</div>${arche.rx}`:'';
   $$('#scriptOpts .opt').forEach(x=>x.classList.toggle('on',x.dataset.v===S.st1.script));
   $('#st1_new').value=S.st1.new;
   $('#s_mother').value=S.st2.mother; $('#s_father').value=S.st2.father; updateRole();
   $('#st2_feel').value=S.st2.feel; $('#st2_aim').value=S.st2.aim;
-  $('#st3_stim').value=S.st3.stim||S.event.situation; $('#st3_emo').value=S.st3.emo||(S.event.emotions||[]).join('、');
+  $('#st3_stim').value=S.st3.stim; $('#st3_emo').value=S.st3.emo; $('#st3_reframe').value=S.st3.reframe;
   $('#st3_thought').value=S.st3.thought; $('#st3_praise').value=S.st3.praise;
   $('#st4_label').value=S.st4.label;$('#st4_source').value=S.st4.source;$('#st4_purpose').value=S.st4.purpose;$('#st4_reframe').value=S.st4.reframe;
   $('#st5_need').value=S.st5.need;$('#st5_share').value=S.st5.share;$('#st5_respond').value=S.st5.respond;
   $('#ex_anti').value=S.ex.anti;$('#ex_mistake').value=S.ex.mistake;$('#s_desire').value=S.ex.desire;$('#s_reason').value=S.ex.reason;$('#ex_boundary').value=S.ex.boundary;updateDrive();
+  hydrating=false;
 }
 
 /* ---------- matrix / sliders ---------- */
@@ -1186,7 +1280,7 @@ function updateMatrix(){
   else if(inner>=50&&outer<50)msg='<b>強迫式／沉浸式放鬆</b>：像抱槍睡覺的士兵，壓力隨時捲土重來。';
   else if(inner<50&&outer<50)msg='<b>躺平</b>：失去動力、逃避現實。鬆弛不是放棄，而是蓄力。';
   else msg='<b>精神緊繃</b>：效率低下、焦灼不安，神經系統一直放危險信號。這正是要處理的。';
-  $('#matrixRead').innerHTML=msg; persist();
+  $('#matrixRead').innerHTML=S.locate.set?msg:'移動滑桿以定位。'; $('#matrixDot').style.opacity=S.locate.set?1:.35; persist();
 }
 function updateRole(){
   const m=+$('#s_mother').value,f=+$('#s_father').value;
@@ -1195,7 +1289,7 @@ function updateRole(){
   if(diff<=8)msg='兩種能量相當平衡——很好，你能同時溫柔與有原則。';
   else if(m<f)msg='<b>母親角色（感性）偏低</b>：試著多給自己一點溫柔、允許與接納。';
   else msg='<b>父親角色（規則）偏低</b>：試著多給自己一點界限、結構與說「不」的力量。';
-  $('#roleRead').innerHTML=msg; persist();
+  $('#roleRead').innerHTML=S.st2.set?msg:'移動滑桿，看看要補哪一邊。'; persist();
 }
 function updateDrive(){
   const d=+$('#s_desire').value,r=+$('#s_reason').value;
@@ -1204,23 +1298,31 @@ function updateDrive(){
   if(diff<=10)msg='油門與剎車配合得宜——這就是「放過自己」的駕駛哲學。';
   else if(d>r)msg='慾望（油門）偏重：小心衝過頭，適時補一點理性的剎車。';
   else msg='理性（剎車）偏重：別把自己逼成完美機器，允許一點慾望與情緒。';
-  $('#driveRead').innerHTML=msg; persist();
+  $('#driveRead').innerHTML=S.ex.set?msg:'平衡理智與慾望，坦然面對不完美。'; persist();
 }
 
 /* ---------- timers ---------- */
-function makeTimer(btnSel,timeSel,seconds,breathSel,onDone){
-  const btn=$(btnSel),tEl=$(timeSel),breath=breathSel?$(breathSel):null;
-  let left=seconds,timer=null,running=false;
-  const paint=()=>{const m=String(Math.floor(left/60)).padStart(2,'0'),s=String(left%60).padStart(2,'0');tEl.textContent=`${m}:${s}`;};
-  paint();
-  btn.onclick=()=>{
-    if(running){clearInterval(timer);running=false;btn.textContent='繼續';breath&&breath.classList.remove('run');return;}
-    running=true;btn.textContent='暫停';breath&&breath.classList.add('run');
-    timer=setInterval(()=>{
-      left--;paint();
-      if(left<=0){clearInterval(timer);running=false;breath&&breath.classList.remove('run');btn.textContent='已完成 ✓';btn.disabled=true;onDone&&onDone();}
-    },1000);
+const timers=[];
+function makeTimer(btnSel,timeSel,seconds,breathSel,startLabel,onDone){
+  const btn=$(btnSel),tEl=$(timeSel),breath=$(breathSel);
+  let left=seconds,iv=null;
+  const paint=()=>{ tEl.textContent=fmt(left); };
+  const stop=label=>{ clearInterval(iv); iv=null; breath.classList.remove('run'); btn.textContent=label; };
+  const t={
+    pause(){ if(iv) stop('繼續'); },
+    reset(){ stop(startLabel); left=seconds; paint(); }
   };
+  btn.onclick=()=>{
+    if(iv){ t.pause(); return; }
+    if(left<=0) left=seconds;
+    const end=Date.now()+left*1000;
+    btn.textContent='暫停'; breath.classList.add('run'); paint();
+    iv=setInterval(()=>{
+      left=Math.max(0,Math.ceil((end-Date.now())/1000)); paint();
+      if(left<=0){ stop('完成 ✓ 再一次'); onDone(); }
+    },200);
+  };
+  paint(); timers.push(t);
 }
 
 /* ---------- journal ---------- */
@@ -1239,13 +1341,13 @@ function journalData(){
   ];
   return [
     ['起點 · 事件', [je('發生了什麼',e.situation),je('情緒',(e.emotions||[]).join('、')),je('身體感受',e.body)]],
-    ['定位 · 動態平衡', [je('內在平和 / 外部應對',`${S.locate.inner} / ${S.locate.outer}`),je('內在原型',a?`${a.t}（${a.en}）`:'')]],
+    ['定位 · 動態平衡', [je('內在平和 / 外部應對',S.locate.set?`${S.locate.inner} / ${S.locate.outer}`:''),je('內在原型',a?`${a.t}（${a.en}）`:'')]],
     ['第一階 · 改寫內在劇本', [je('我原本的劇本',scriptName),je('改寫後的行者之語',S.st1.new)]],
-    ['第二階 · 重建內在角色', [je('感性 / 規則能量',`母親 ${S.st2.mother} · 父親 ${S.st2.father}`),je('此刻的感覺',S.st2.feel),je('行為的真正目的',S.st2.aim)]],
-    ['第三階 · 重組內在語言', [je('刺激',S.st3.stim),je('情緒',S.st3.emo),je('想法',S.st3.thought),je('今天誇獎自己',S.st3.praise)]],
+    ['第二階 · 重建內在角色', [je('感性 / 規則能量',S.st2.set?`母親 ${S.st2.mother} · 父親 ${S.st2.father}`:''),je('此刻的感覺',S.st2.feel),je('行為的真正目的',S.st2.aim)]],
+    ['第三階 · 重組內在語言', [je('刺激',S.st3.stim),je('情緒',S.st3.emo),je('想法',S.st3.thought),je('分開來說',S.st3.reframe),je('今天誇獎自己',S.st3.praise)]],
     ['第四階 · 撕掉標籤', [je('被貼的標籤',S.st4.label),je('來源',S.st4.source),je('對方的需求',S.st4.purpose),je('去神聖化改寫',S.st4.reframe)]],
     ['第五階 · 終止耗能關係', [je('① 釐清需求',S.st5.need),je('② 真實分享',S.st5.share),je('③ 深度回應',S.st5.respond)]],
-    ['外化力量 · 落地', [je('反脆弱：這件事能磨練我',S.ex.anti),je('允許犯錯：對焦到',S.ex.mistake),je('慾望 / 理性',`${S.ex.desire} / ${S.ex.reason}`),je('我的界限',S.ex.boundary)]],
+    ['外化力量 · 落地', [je('反脆弱：這件事能磨練我',S.ex.anti),je('允許犯錯：對焦到',S.ex.mistake),je('慾望 / 理性',S.ex.set?`${S.ex.desire} / ${S.ex.reason}`:''),je('我的界限',S.ex.boundary)]],
   ];
 }
 function renderJournal(){
@@ -1255,7 +1357,7 @@ function renderJournal(){
   $('#journalBody').innerHTML=html;
 }
 function journalText(){
-  let out=`鬆弛感 · 內在重建手記\n生成時間：${new Date().toLocaleString('zh-TW')}\n${'='.repeat(30)}\n`;
+  let out=`鬆弛感 · 內在重建手記\n書寫時間：${new Date(S.createdAt).toLocaleString('zh-TW')}\n${'='.repeat(30)}\n`;
   journalData().forEach(([h,items])=>{
     out+=`\n【${h}】\n`;
     const tmp=document.createElement('div'); tmp.innerHTML=items.join('');
@@ -1267,11 +1369,13 @@ function journalText(){
   out+=`免責聲明：本手記僅供自我省思，非醫療或心理諮商服務，不能取代專業協助。若正經歷嚴重情緒困擾，請尋求身心科醫師或心理師。\n`;
   return out;
 }
+// local date: toISOString() is UTC, which is yesterday until 8 a.m. in Taiwan
+function dayStamp(iso){const d=new Date(iso),p=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`;}
 function download(){
   const blob=new Blob([journalText()],{type:'text/plain;charset=utf-8'});
   const url=URL.createObjectURL(blob); const a=document.createElement('a');
-  a.href=url; a.download=`鬆弛手記_${new Date().toISOString().slice(0,10)}.txt`;
-  document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+  a.href=url; a.download=`鬆弛手記_${dayStamp(S.createdAt)}.txt`;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),1000);
   toast('已下載手記');
 }
 async function saveCloud(){
@@ -1282,7 +1386,7 @@ async function saveCloud(){
     const r=await fetch(CFG.gas,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},
       body:JSON.stringify({action:'save',id:S.id,createdAt:S.createdAt,updatedAt:new Date().toISOString(),text:journalText(),json:JSON.stringify(S)})});
     const d=await r.json().catch(()=>({ok:r.ok}));
-    if(d.ok||r.ok){st.className='status ok';st.textContent='✓ 已存到你的 Google Sheet。';}
+    if(r.ok&&d.ok!==false){st.className='status ok';st.textContent='✓ 已存到你的 Google Sheet。';}
     else throw new Error(d.error||'伺服器回應失敗');
   }catch(e){st.className='status err';st.textContent='儲存失敗：'+(e.message||e)+'（請確認 Apps Script 已部署為「任何人皆可存取」）';}
 }
@@ -1298,10 +1402,10 @@ function openSettings(){
   $('#k_gas').value=CFG.gas;
 }
 function saveSettings(){
-  CFG.gemini={key:$('#k_gemini').value.trim(),model:$('#m_gemini').value.trim()||'gemini-2.0-flash'};
-  CFG.openai={key:$('#k_openai').value.trim(),model:$('#m_openai').value.trim()||'gpt-4o-mini'};
-  CFG.nvidia={key:$('#k_nvidia').value.trim(),model:$('#m_nvidia').value.trim()||'meta/llama-3.1-70b-instruct'};
-  CFG.claude={key:$('#k_claude').value.trim(),model:$('#m_claude').value.trim()||'claude-3-5-sonnet-latest'};
+  CFG.gemini={key:$('#k_gemini').value.trim(),model:$('#m_gemini').value.trim()||SETTINGS_DEFAULT.gemini.model};
+  CFG.openai={key:$('#k_openai').value.trim(),model:$('#m_openai').value.trim()||SETTINGS_DEFAULT.openai.model};
+  CFG.nvidia={key:$('#k_nvidia').value.trim(),model:$('#m_nvidia').value.trim()||SETTINGS_DEFAULT.nvidia.model};
+  CFG.claude={key:$('#k_claude').value.trim(),model:$('#m_claude').value.trim()||SETTINGS_DEFAULT.claude.model};
   CFG.gas=$('#k_gas').value.trim();
   persistCfg(); $('#settingsModal').classList.add('hidden'); toast('設定已儲存');
 }
@@ -1320,14 +1424,17 @@ function bindInputs(){
   bind('#ev_body',v=>S.event.body=v);
   bind('#st1_new',v=>S.st1.new=v);
   bind('#st2_feel',v=>S.st2.feel=v); bind('#st2_aim',v=>S.st2.aim=v);
-  bind('#st3_stim',v=>S.st3.stim=v); bind('#st3_emo',v=>S.st3.emo=v); bind('#st3_thought',v=>S.st3.thought=v); bind('#st3_praise',v=>S.st3.praise=v);
+  bind('#st3_stim',v=>S.st3.stim=v); bind('#st3_emo',v=>S.st3.emo=v); bind('#st3_thought',v=>S.st3.thought=v); bind('#st3_reframe',v=>S.st3.reframe=v); bind('#st3_praise',v=>S.st3.praise=v);
   bind('#st4_label',v=>S.st4.label=v);bind('#st4_source',v=>S.st4.source=v);bind('#st4_purpose',v=>S.st4.purpose=v);bind('#st4_reframe',v=>S.st4.reframe=v);
   bind('#st5_need',v=>S.st5.need=v);bind('#st5_share',v=>S.st5.share=v);bind('#st5_respond',v=>S.st5.respond=v);
   bind('#ex_anti',v=>S.ex.anti=v);bind('#ex_mistake',v=>S.ex.mistake=v);bind('#ex_boundary',v=>S.ex.boundary=v);
 
-  $('#s_inner').addEventListener('input',updateMatrix); $('#s_outer').addEventListener('input',updateMatrix);
-  $('#s_mother').addEventListener('input',updateRole); $('#s_father').addEventListener('input',updateRole);
-  $('#s_desire').addEventListener('input',updateDrive); $('#s_reason').addEventListener('input',updateDrive);
+  // a tap that leaves the slider in the middle is still an answer
+  const slide=(ids,part,update)=>ids.forEach(id=>['input','click'].forEach(ev=>
+    $(id).addEventListener(ev,()=>{S[part].set=true;update();})));
+  slide(['#s_inner','#s_outer'],'locate',updateMatrix);
+  slide(['#s_mother','#s_father'],'st2',updateRole);
+  slide(['#s_desire','#s_reason'],'ex',updateDrive);
 
   $$('#scriptOpts .opt').forEach(b=>b.onclick=()=>{
     S.st1.script=b.dataset.v;
@@ -1337,13 +1444,13 @@ function bindInputs(){
 
 function init(){
   buildRail(); buildEmotions(); buildArchetypes(); buildPhrases();
-  makeTimer('#mindBtn','#mindTime',60,'#breath',()=>{S.st1.mindDone=true;persist();toast('一分鐘的覺察，完成了。');});
-  makeTimer('#valveBtn','#valveTime',300,'#breath3',()=>{S.st3.valveDone=true;persist();toast('情緒電台，關閉。');});
+  makeTimer('#mindBtn','#mindTime',60,'#breath','開始',()=>{S.st1.mindDone=true;persist();toast('一分鐘的覺察，完成了。');});
+  makeTimer('#valveBtn','#valveTime',300,'#breath3','開始 5 分鐘',()=>{S.st3.valveDone=true;persist();toast('情緒電台，關閉。');});
   bindInputs();
   $('#btnDetectEmo').onclick=detectEmotions;
   $('#btnOneClick').onclick=generateOneClick;
   $('#btnAddEmo').onclick=addCustomEmotion;
-  $('#ev_customEmo').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addCustomEmotion();}});
+  $('#ev_customEmo').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){e.preventDefault();addCustomEmotion();}});
   mountAI('ai-event','event','請 AI 陪我把事件看清楚');
   mountAI('ai-stage1','stage1','請 AI 陪我鬆動這個劇本');
   mountAI('ai-stage2','stage2','請 AI 陪我看行為的目的');
@@ -1353,9 +1460,9 @@ function init(){
   mountAI('ai-external','external','請 AI 陪我把鬆弛落地');
 
   // nav
-  $('#btnQuick').onclick=()=>{S=BLANK();br.t=0;startFlow('quick');};
-  $('#btnStart').onclick=()=>{S=BLANK();startFlow('deep');};
-  $('#btnResume').onclick=()=>{const raw=localStorage.getItem('zsb_session');if(raw){try{S={...BLANK(),...JSON.parse(raw)};}catch(e){}}resumeCurrent(false);};
+  $('#btnQuick').onclick=()=>{useSession(BLANK());br.t=0;startFlow('quick');};
+  $('#btnStart').onclick=()=>{useSession(BLANK());startFlow('deep');};
+  $('#btnResume').onclick=()=>{const c=currentStored();if(c){useSession(normalize(c));resumeCurrent(false);}};
   $('#btnNext').onclick=()=>{ if(stepIndex>=cur().screens.length-1){toast('走完了。願你由內而外地強大。');goWelcome();} else goStep(stepIndex+1); };
   $('#qPause').onclick=()=>{ if(br.iv) stopBreath(true); else startBreath(); };
   $('#btnQuickAI').onclick=quickAI;
@@ -1378,17 +1485,17 @@ function init(){
   $('#btnAiSummary').onclick=async()=>{
     const out=$('#summaryOut'); out.classList.remove('hidden');
     out.innerHTML=`<div class="who">AI 鬆弛小結</div><div class="ai-loading dots-anim">正在為你收束今天</div>`;
-    try{const t=await askAI('summary');S.summary=t;persist();out.innerHTML=`<div class="who">AI 鬆弛小結 · ${providerName(CFG.provider)}</div>${escapeHtml(t)}`;renderJournal();}
+    const mine=S;
+    try{const t=await askAI('summary');if(S!==mine) return;S.summary=t;persist();out.innerHTML=`<div class="who">AI 鬆弛小結 · ${providerName(CFG.provider)}</div>${escapeHtml(t)}`;renderJournal();}
     catch(e){out.innerHTML=`<div class="who">連線問題</div>${escapeHtml(e.message||String(e))}`;}
   };
 
   // restore existing session flag
   migrateSessions();
-  if(localStorage.getItem('zsb_session')){
-    try{const prev=JSON.parse(localStorage.getItem('zsb_session'));if(prev&&prev.event){$('#resumeWrap').classList.remove('hidden');}}catch(e){}
-  }
   hydrate();
   goWelcome();
 }
 init();
 </script>
+</body>
+</html>
