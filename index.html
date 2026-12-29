@@ -201,6 +201,31 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
 .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--green-d);color:#fff;padding:11px 20px;border-radius:999px;font-size:14px;z-index:80;box-shadow:0 8px 24px rgba(0,0,0,.25);animation:fade .3s}
 .footer-note{text-align:center;font-size:12px;color:var(--muted2);margin-top:8px}
 
+/* ---------- tension, help, suggestions ---------- */
+.no-ai .needs-ai{display:none!important}
+.tension{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px}
+.tension button{border:1.5px solid var(--line);background:#fdfdf8;border-radius:12px;padding:9px 2px;font-size:12.5px;color:var(--muted);line-height:1.35}
+.tension button b{display:block;font-family:var(--serif);font-size:18px;color:var(--green-d)}
+.tension button.on{background:var(--green);border-color:var(--green);color:#fff}
+.tension button.on b{color:#fff}
+.change{margin:14px auto 0;max-width:460px;font-size:14.5px;color:var(--green-d)}
+.care{border:1.5px solid var(--gold);background:#fbf6ea;border-radius:14px;padding:16px 18px;margin-bottom:16px;font-size:14.5px;color:var(--ink)}
+.care b{font-family:var(--serif)}
+.lines{display:grid;gap:8px;margin-top:10px}
+.lines a{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);background:#fdfdf8;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.4}
+.lines a strong{font-family:var(--serif);font-size:20px;color:var(--green-d);min-width:52px}
+.ground{display:grid;gap:8px;margin:16px 0 6px;text-align:left}
+.ground button{display:flex;gap:12px;align-items:center;border:1.5px solid var(--line);background:#fdfdf8;border-radius:12px;padding:13px 14px;font-size:15px;color:var(--ink);text-align:left}
+.ground button::before{content:'';flex:0 0 auto;width:20px;height:20px;border-radius:50%;border:2px solid var(--green-l)}
+.ground button.on{background:var(--green-soft);border-color:var(--green)}
+.ground button.on::before{background:var(--green);border-color:var(--green)}
+.past-row{display:flex;gap:6px;margin-bottom:6px;align-items:stretch}
+.past-row .past-item{margin:0;flex:1;min-width:0}
+.past-del{border:1px solid var(--line);background:transparent;border-radius:12px;color:var(--muted);font-size:12.5px;padding:0 12px;flex:0 0 auto}
+.past-del.sure{background:var(--danger);border-color:var(--danger);color:#fff}
+.look{background:var(--green-soft);border-radius:12px;padding:12px 14px;font-size:14px;color:var(--green-d);margin-bottom:10px}
+.linkbtn{border:none;background:none;color:var(--green-d);text-decoration:underline;padding:8px 4px;font-size:13.5px}
+
 /* ---------- quick relax ---------- */
 .flow-steps{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:14px 0 2px;font-size:14px;color:var(--green-d)}
 .flow-steps span{background:var(--green-soft);border-radius:999px;padding:5px 12px}
@@ -248,6 +273,17 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
 
 <div class="wrap">
 
+  <!-- shown when the person's own words suggest they may be in danger -->
+  <div class="care hidden" id="careCard" role="status">
+    <b>你寫的話，聽起來很沉重。</b><br>
+    這個工具陪不了那麼重的時刻，但有人可以。你可以現在就打電話，不用先想好要說什麼。有立即危險時，請撥 119。
+    <div class="lines">
+        <a href="tel:1925"><strong>1925</strong><span>安心專線<br><span class="small">24 小時，免付費</span></span></a>
+        <a href="tel:1995"><strong>1995</strong><span>生命線<br><span class="small">24 小時</span></span></a>
+        <a href="tel:1980"><strong>1980</strong><span>張老師<br><span class="small">週一至週六 9:00 到 21:30、週日 9:00 到 17:00，中午與傍晚休息</span></span></a>
+      </div>
+  </div>
+
   <!-- ===================== WELCOME ===================== -->
   <section class="screen" id="s-welcome">
     <div class="card hero">
@@ -263,7 +299,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
       <div class="kicker">越放鬆 · 越強大</div>
       <h1 class="title">為自己安裝<br>一次內在的鬆弛</h1>
       <p class="sub">緊繃的時候，不用先讀懂理論。<br>只要 3 分鐘，三個小動作：</p>
-      <div class="flow-steps"><span>✎ 說出來</span><i>→</i><span>◯ 呼吸一分鐘</span><i>→</i><span>✦ 換一句話</span></div>
+      <div class="flow-steps"><span>✎ 說出來</span><i>→</i><span>○ 安頓身體</span><i>→</i><span>✦ 換一句話</span></div>
 
       <div class="actions">
         <button class="btn btn-primary grow" id="btnQuick">開始 3 分鐘鬆弛 →</button>
@@ -288,12 +324,23 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
 
       <div class="past hidden" id="pastWrap">
         <div class="past-h">過去的手記 · <span id="pastCount"></span></div>
+        <div class="look hidden" id="pastLook"></div>
         <div id="pastList"></div>
+        <button class="linkbtn hidden" type="button" id="btnPastAll"></button>
       </div>
+      <details class="about">
+        <summary>想找人說說話</summary>
+        <p class="lead" style="margin-top:10px">不必等到很嚴重才打。台灣的這幾支電話都有人接聽：</p>
+        <div class="lines">
+        <a href="tel:1925"><strong>1925</strong><span>安心專線<br><span class="small">24 小時，免付費</span></span></a>
+        <a href="tel:1995"><strong>1995</strong><span>生命線<br><span class="small">24 小時</span></span></a>
+        <a href="tel:1980"><strong>1980</strong><span>張老師<br><span class="small">週一至週六 9:00 到 21:30、週日 9:00 到 17:00，中午與傍晚休息</span></span></a>
+      </div>
+      </details>
       <p class="footer-note">
         資料來源：范俊娟《鬆弛感：當你內心有力量，才可以不討好、不內耗、不焦慮、不再委屈自己》（資深心理諮商師）。<br>
         本工具僅供自我省思與情緒整理，<b>非醫療或心理諮商服務，不能取代專業協助</b>。若你正經歷嚴重的情緒困擾，請尋求身心科醫師或心理師。<br>
-        所有紀錄預設只存在你的裝置（這個瀏覽器）；設定雲端後才會另存文字。每一次手記都會保留，不會被下一次覆蓋。
+        紀錄只存在這個瀏覽器，清除瀏覽資料就會消失，可以在 ⚙ 匯出備份。使用 AI 或雲端儲存時，文字才會傳給你設定的服務。
       </p>
     </div>
   </section>
@@ -306,20 +353,28 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
       <p class="lead">一句話就好，也可以不寫。點一點此刻的情緒——說出來，它就鬆了一點。</p>
       <textarea id="q_situation" style="margin-top:14px" placeholder="例如：主管在會議上說我的提案想得太淺。"></textarea>
       <div class="chips" id="q_emotions"></div>
+      <div class="q" id="tqLabel">現在有多緊？（可跳過）</div>
+      <div class="tension" data-k="before" role="group" aria-labelledby="tqLabel"></div>
     </div>
   </section>
 
   <!-- ===================== QUICK 2 · 呼吸 ===================== -->
   <section class="screen hidden" id="s-q2">
     <div class="card" style="text-align:center">
-      <div class="kicker">第 2 步 · 呼吸一分鐘</div>
-      <h2 class="stage-h">跟著圓圈呼吸</h2>
-      <p class="lead">圓變大時吸氣，變小時慢慢吐氣。念頭來了，看著它走就好。</p>
-      <div class="breath-stage">
+      <div class="kicker">第 2 步 · 安頓身體</div>
+      <h2 class="stage-h" id="restTitle">跟著圓圈呼吸</h2>
+      <p class="lead" id="restLead"></p>
+      <div class="seg" id="restSeg" role="group" aria-label="選一種方式" style="justify-content:center">
+        <button type="button" data-r="b60">呼吸 1 分鐘</button>
+        <button type="button" data-r="b180">呼吸 3 分鐘</button>
+        <button type="button" data-r="ground">看看四周</button>
+      </div>
+      <div class="breath-stage" id="breathBox">
         <div class="qcircle" id="qCircle"><span id="qCue">準備</span></div>
         <div class="qtime" id="qTime">01:00</div>
         <div class="qctl"><button type="button" id="qPause">暫停</button></div>
       </div>
+      <div class="ground hidden" id="groundBox"></div>
     </div>
   </section>
 
@@ -331,7 +386,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
       <p class="lead">點一句最有感覺的；想用自己的話，直接改下面的文字。</p>
       <div class="phrases" id="qPhrases"></div>
       <textarea id="q_sentence" style="margin-top:12px;min-height:64px" placeholder="或寫下你自己的一句話"></textarea>
-      <button class="ai-btn hidden" type="button" id="btnQuickAI">🌿 請 AI 依我的狀況寫一句</button>
+      <button class="ai-btn needs-ai" type="button" id="btnQuickAI">🌿 請 AI 依我的狀況寫一句</button>
     </div>
   </section>
 
@@ -341,12 +396,17 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
       <div class="kicker">完成 · 鬆了一口氣</div>
       <h2 class="stage-h">你剛剛好好照顧了自己</h2>
       <div class="takeaway" id="qTake"></div>
-      <p class="sub">把這句話帶走。下次緊繃時，先呼吸一分鐘，再對自己說一次。</p>
+      <div class="q" id="tdLabel">現在呢？有多緊？</div>
+      <div class="tension" data-k="after" role="group" aria-labelledby="tdLabel"></div>
+      <div class="change" data-change aria-live="polite"></div>
+      <div class="q">接下來，為自己做一件小事</div>
+      <div class="chips" id="qActs" style="justify-content:center"></div>
       <div class="actions">
         <button class="btn btn-primary grow" id="btnQuickHome">完成</button>
       </div>
       <div class="actions" style="margin-top:10px">
         <button class="btn btn-ghost grow" id="btnGoDeep">想更深入：走完整五階 →</button>
+        <button class="btn btn-ghost" id="btnQuickCopy">複製</button>
         <button class="btn btn-ghost" id="btnQuickDl">下載</button>
       </div>
     </div>
@@ -372,20 +432,23 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
         <textarea id="ev_situation" style="min-height:110px" placeholder="例如：今天開會，主管在所有人面前說我的提案「想得太淺」。我當下臉一陣熱、胸口悶，只能低頭不說話，心裡冒出一句『我是不是真的很差』……"></textarea></label>
 
       <div class="q">它勾起了你哪些情緒？</div>
-      <p class="hint">可以自己挑選；也可以先讓 AI 依你的描述預測，再自由增減或補充。</p>
+      <p class="hint">自己挑選，或先依你的描述找找看，再自由增減。</p>
       <div class="chips" id="ev_emotions"></div>
-      <button class="ai-btn" type="button" id="btnDetectEmo" style="margin-top:10px">🌿 依描述，自動偵測情緒</button>
+      <button class="ai-btn" type="button" id="btnDetectEmo" style="margin-top:10px">🌿 依描述，幫我找出情緒</button>
       <div style="display:flex;gap:8px;margin-top:8px">
         <input type="text" id="ev_customEmo" placeholder="補一個沒列到的情緒…" style="flex:1">
         <button class="btn btn-ghost" type="button" id="btnAddEmo" style="padding:11px 16px">＋ 加入</button>
       </div>
+
+      <div class="q" id="teLabel">現在有多緊？（可跳過）</div>
+      <div class="tension" data-k="before" role="group" aria-labelledby="teLabel"></div>
 
       <label class="fld"><span class="q">身體哪裡感覺到它？（可選）</span>
         <input type="text" id="ev_body" placeholder="例如：胸口悶、肩膀緊、胃揪一下"></label>
 
       <div class="oneclick-wrap">
         <button class="btn btn-primary" id="btnOneClick" style="width:100%">🌿 一鍵鬆弛建議（劇本→角色→語言）</button>
-        <div class="hint" style="text-align:center;margin-top:6px">依照架構，讓 AI 一次給你「正向劇本、內在角色、語言重組」的建議，並可一鍵套用到後面各階段。</div>
+        <div class="hint" style="text-align:center;margin-top:6px">一次看到「正向劇本、內在角色、語言重組」的建議，可以帶入後面各階還空著的地方。</div>
         <div id="oneclickOut"></div>
       </div>
 
@@ -440,6 +503,8 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
         <button class="opt" data-v="walker"><div class="ot">🥾 行者的劇本</div><div class="od">「黑暗中前行是常態，這只是其中一段路。」</div></button>
       </div>
 
+      <div class="readout hidden" id="scriptNote" aria-live="polite"></div>
+
       <div class="q">正念一分鐘：觀念頭的起落</div>
       <p class="hint">像看水花起落一樣，看著念頭來、看著它走，不隨它掀起波瀾。</p>
       <div class="timer">
@@ -477,6 +542,8 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
         <input type="text" id="st2_feel" placeholder="誠實寫下當下的感受"></label>
       <label class="fld"><span class="q" style="font-weight:500">我這樣做（或想這樣做）的目的是什麼？</span>
         <input type="text" id="st2_aim" placeholder="看穿行為背後真正想要的東西"></label>
+      <label class="fld"><span class="q" style="font-weight:500">如果我是下棋的人，下一步我想怎麼走？</span>
+        <input type="text" id="st2_move" placeholder="一個小小的、我可以決定的動作"></label>
 
       <div id="ai-stage2"></div>
     </div>
@@ -507,7 +574,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
       </div>
 
       <label class="fld"><span class="q">賦能練習：今天，誇獎自己一句</span>
-        <input type="text" id="st3_praise" placeholder="從小事做起，給情緒「負能」"></label>
+        <input type="text" id="st3_praise" placeholder="從小事做起，例如：今天我有好好把話說完"></label>
 
       <div id="ai-stage3"></div>
     </div>
@@ -556,7 +623,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
     <div class="card">
       <div class="kicker">外化力量</div>
       <h2 class="stage-h">讓鬆弛感落地生根</h2>
-      <p class="lead">從思維重構到行為實踐——把這份鬆弛，變成面對現實的三個動作。</p>
+      <p class="lead">從思維重構到行為實踐——把這份鬆弛，變成面對現實的四個動作。</p>
 
       <div class="q">① 反脆弱：像乒乓球，不像玻璃杯</div>
       <label class="fld"><span class="q" style="font-weight:500">把這個意外當成挑戰——它能磨練或提升你什麼？</span>
@@ -592,13 +659,17 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
       <h2 class="stage-h">你的鬆弛手記</h2>
       <p class="lead">當你不再向外索取，由內而外的力量，將讓你勢不可擋。這是你今天走過的路。</p>
       <div class="journal" id="journalBody"></div>
+      <div class="q" id="tjLabel">走到這裡，現在有多緊？</div>
+      <div class="tension" data-k="after" role="group" aria-labelledby="tjLabel"></div>
+      <div class="change" data-change aria-live="polite"></div>
 
       <div class="actions">
         <button class="btn btn-primary grow" id="btnDownload">下載手記</button>
+        <button class="btn btn-ghost" id="btnCopy">複製</button>
         <button class="btn btn-ghost" id="btnCloud">存到雲端</button>
       </div>
       <div class="status" id="cloudStatus"></div>
-      <div class="actions">
+      <div class="actions needs-ai">
         <button class="btn btn-ghost grow" id="btnAiSummary">🌿 請 AI 為我寫一段鬆弛小結</button>
       </div>
       <div class="ai-out hidden" id="summaryOut"></div>
@@ -623,7 +694,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
 <div class="modal-bg hidden" id="settingsModal">
   <div class="modal">
     <h3>AI 陪伴與雲端設定</h3>
-    <p class="small">金鑰只存在你的瀏覽器（localStorage），不會上傳。AI 只當「陪你想」的角色，不替你做決定。</p>
+    <p class="small">沒有設定 AI 也能使用全部功能，建議會改用內建的內容。金鑰只存在這個瀏覽器，只用來連到你選的 AI；按下 AI 按鈕時，你寫的內容會傳給那個服務。</p>
 
     <div class="set-row">
       <label>優先使用的 AI</label>
@@ -654,6 +725,16 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
     <div class="set-row"><label>雲端儲存網址（Google Apps Script Web App URL）</label><input type="text" id="k_gas" placeholder="https://script.google.com/macros/s/…/exec"></div>
     <p class="small">用來把手記文字存到你的 Google Sheet。留空則只存本機。</p>
 
+    <div class="divider"></div>
+    <div class="set-row"><label>手記備份</label>
+      <div class="actions" style="margin-top:4px">
+        <button class="btn btn-ghost grow" type="button" id="btnExport">匯出備份</button>
+        <button class="btn btn-ghost grow" type="button" id="btnImport">匯入備份</button>
+        <input type="file" id="importFile" accept=".json,application/json" class="hidden" aria-label="選擇備份檔">
+      </div>
+      <p class="small">換手機或清除瀏覽資料之前，先匯出一份。備份檔裡有你寫的內容，不含金鑰。</p>
+    </div>
+
     <div class="actions">
       <button class="btn btn-primary grow" id="btnSaveSettings">儲存設定</button>
       <button class="btn btn-ghost" id="btnCloseSettings">關閉</button>
@@ -676,7 +757,7 @@ const RAIL = [
 /* Two ways through: the 3-minute quick path (default) and the full five stages. */
 const FLOWS = {
   quick:{screens:['s-q1','s-q2','s-q3','s-qdone'],
-         rail:[{k:'說出來',ic:'✎'},{k:'呼吸',ic:'◯'},{k:'換句話',ic:'✦'},{k:'完成',ic:'❁'}]},
+         rail:[{k:'說出來',ic:'✎'},{k:'安頓',ic:'○'},{k:'換句話',ic:'✦'},{k:'完成',ic:'❁'}]},
   deep:{screens:SCREENS, rail:RAIL}
 };
 let flow = 'quick';
@@ -693,6 +774,48 @@ const PHRASES = [
 ];
 
 const EMOTIONS = ['焦慮','憤怒','委屈','無力','羞愧','害怕','失落','煩躁','孤單','緊繃','嫉妒','麻木'];
+/* Built-in suggestions, so the app is useful with no AI key. Grouped by the kind
+   of feeling; the first matching emotion decides the group. */
+const CARE = [
+  {emos:['焦慮','害怕','緊繃'],
+   words:/焦慮|擔心|緊張|害怕|恐懼|不安|怕|慌|睡不著|來不及|壓力|胸口悶|心跳/,
+   positive:'我不必現在就想通全部，先走好眼前這一步。', why:'焦慮常把還沒發生的事一次搬到眼前；把範圍縮小，身體就有機會鬆下來。',
+   supplement:'父親（規則）', suggestion:'把擔心的事分成「我能做的」和「我不能控制的」，今天只做第一欄裡最小的一件。',
+   question:'我現在想確保的，到底是什麼？', reframe:'我現在感到緊張，這是身體在提醒我，不是我做不到。',
+   phrases:['還沒發生的事，先放在明天。','我只要走好眼前這一步。','緊張只是提醒，不是預言。']},
+  {emos:['憤怒','煩躁','嫉妒'],
+   words:/生氣|憤怒|氣死|火大|不爽|煩|受不了|不公平|嫉妒|憑什麼|吼/,
+   positive:'這份火氣在告訴我，有一條界線被碰到了。', why:'生氣通常在保護某樣重要的東西；看見它，就不必靠爆發來證明。',
+   supplement:'母親（感性）', suggestion:'先離開現場喝口水，等身體降溫，再決定要不要回應。',
+   question:'我真正想守住的是什麼？', reframe:'我現在很生氣，但我可以選擇晚一點再回應。',
+   phrases:['我可以生氣，也可以晚一點回應。','我守住界線，不必吵贏。','先讓身體降溫，再開口。']},
+  {emos:['委屈','失落','孤單'],
+   words:/委屈|難過|傷心|失落|失望|孤單|寂寞|被忽略|沒人懂|想哭|哭|冷落|誤會/,
+   positive:'我的感受是真的，就算對方沒有看見。', why:'委屈往往是努力沒有被看見；先由自己看見，就不必一直等別人給。',
+   supplement:'母親（感性）', suggestion:'像安慰好朋友那樣，對自己說一句話；也可以找一個信任的人，只請對方聽。',
+   question:'我希望誰看見什麼？我能不能先自己看見？', reframe:'我現在感到委屈，但委屈不是全部的我。',
+   phrases:['我的感受是真的，不需要誰批准。','我先看見自己的努力。','難過可以停留一下，不必趕它走。']},
+  {emos:['羞愧'],
+   words:/羞愧|丟臉|丟人|尷尬|很差|好差|沒用|不夠好|對不起|自責|都是我|我的錯|後悔/,
+   positive:'我做錯了一件事，不等於我是一個錯的人。', why:'把「行為」和「我這個人」分開，才有力氣去修正。',
+   supplement:'母親（感性）', suggestion:'寫下一件可以補救的小事，做完就讓這件事告一段落。',
+   question:'如果是好朋友遇到這件事，我會怎麼對他說？', reframe:'我覺得丟臉，但這是一個感覺，不是對我的判決。',
+   phrases:['做錯一件事，不等於我是錯的人。','我可以修正，不必懲罰自己。','我值得被自己溫柔對待。']},
+  {emos:['無力','麻木'],
+   words:/無力|好累|很累|疲倦|疲憊|沒動力|放棄|麻木|空空的|撐不|沒有用|算了|倦怠/,
+   positive:'我現在走得很慢，但我還在路上。', why:'無力常常是用力太久之後，身體要求休息，不是失敗。',
+   supplement:'母親（感性）', suggestion:'今天先把標準降到最低：喝水、洗個熱水澡，或早一點睡。',
+   question:'我是真的不想做，還是已經太累了？', reframe:'我現在沒有力氣，這是狀態，不是我的本質。',
+   phrases:['慢慢走，也是在走。','休息不是放棄，是蓄力。','今天做到這裡，已經可以了。']}
+];
+const TENSION=['很放鬆','還可以','有點緊','很緊','非常緊'];
+const ACTS=['喝一杯水','起來走一走','找信任的人說說話','今天早點睡','什麼都不做，休息一下'];
+const GROUND=['說出 5 樣你看得到的東西','碰一碰 4 樣摸得到的東西','聽一聽 3 種聲音','聞一聞 2 種氣味','慢慢吐 1 口長長的氣'];
+const SCRIPT_NOTE={
+  prisoner:'看見它就好，不用責怪自己。會覺得掙扎沒用，常常是因為曾經努力過很多次。接下來，試著鬆動其中一句話。',
+  walker:'你已經站在行者的位置了。把這句話寫下來，留給下一次緊繃的自己。'
+};
+
 const ARCHETYPES = [
   {k:'controller',t:'強勢者',en:'The Controller',d:'習慣指責、嚴苛、易受傷；想靠控制外部世界減少內心恐懼。',rx:'處方：放下對「無條件包容」的執念，停止向外榨取能量。'},
   {k:'suppressed',t:'不敢示弱者',en:'The Suppressed',d:'內心埋藏大量需求卻不敢表達；遇急事會退回「內在小孩」。',rx:'處方（敏感度訓練）：練習觀察自我需求，學會與內在小孩對話，從心理上餵養他。'},
@@ -709,11 +832,12 @@ const BLANK = ()=>({
   event:{situation:'',emotions:[],body:''},
   locate:{inner:50,outer:50,archetype:'',set:false},
   st1:{script:'',new:'',mindDone:false},
-  st2:{mother:50,father:50,feel:'',aim:'',set:false},
+  st2:{mother:50,father:50,feel:'',aim:'',move:'',set:false},
   st3:{stim:'',emo:'',thought:'',reframe:'',valveDone:false,praise:''},
   st4:{label:'',source:'',purpose:'',reframe:''},
   st5:{need:'',share:'',respond:''},
   ex:{anti:'',mistake:'',desire:50,reason:50,boundary:'',set:false},
+  tension:{before:null,after:null}, rest:'', act:'',
   ai:{}, summary:''
 });
 let S = BLANK();
@@ -728,7 +852,8 @@ function normalize(saved){
       if(k==='ai'){ if(typeof v==='object'&&!Array.isArray(v)) d.ai={...v}; }
       else if(Array.isArray(d[k])){ if(Array.isArray(v)) d[k]=v.map(String); }
       else if(d[k]&&typeof d[k]==='object'){ if(typeof v==='object') merge(d[k],v); }
-      else if(d[k]===null||typeof v===typeof d[k]) d[k]=v;
+      else if(d[k]===null){ if(typeof v===(k==='updatedAt'?'string':'number')) d[k]=v; }
+      else if(typeof v===typeof d[k]) d[k]=v;
     }
     return d;
   };
@@ -738,6 +863,7 @@ function normalize(saved){
   o.locate.set=o.locate.set||moved(o.locate.inner,o.locate.outer);
   o.st2.set=o.st2.set||moved(o.st2.mother,o.st2.father);
   o.ex.set=o.ex.set||moved(o.ex.desire,o.ex.reason);
+  for(const k of ['before','after']) if(!TENSION[o.tension[k]-1]) o.tension[k]=null;
   return o;
 }
 
@@ -773,7 +899,7 @@ function sessionHasContent(s){
   if(!s||typeof s!=='object') return false;
   const o=normalize(s), txt=x=>Object.values(x).some(v=>typeof v==='string'?v.trim():Array.isArray(v)&&v.length);
   return Boolean(txt(o.event)||txt(o.locate)||txt(o.st1)||txt(o.st2)||txt(o.st3)||txt(o.st4)||txt(o.st5)||txt(o.ex)||
-    o.locate.set||o.st2.set||o.ex.set||o.st1.mindDone||o.summary);
+    o.locate.set||o.st2.set||o.ex.set||o.st1.mindDone||o.tension.before||o.tension.after||o.act||o.summary);
 }
 function loadSessions(){
   try{const v=JSON.parse(localStorage.getItem(SESSIONS_KEY));return Array.isArray(v)?v.filter(Boolean):[];}
@@ -868,18 +994,17 @@ function buildEmotions(){
 }
 
 /* ---------- quick path: breathing + phrases ---------- */
-const BREATH_SECS=60;
-const br={t:0,iv:null};
+const br={t:0,iv:null,len:60};
 const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
 function paintBreath(){
   const p=br.t%10, inPh=p<4, rem=inPh?4-p:10-p;   // 吸 4 秒、吐 6 秒
   const c=$('#qCircle'); c.classList.toggle('in',inPh); c.classList.toggle('out',!inPh);
   $('#qCue').textContent=(inPh?'吸氣':'吐氣')+' '+rem;
-  $('#qTime').textContent='剩下 '+fmt(BREATH_SECS-br.t);
+  $('#qTime').textContent='剩下 '+fmt(br.len-br.t);
 }
 function startBreath(){
   if(br.iv) return;
-  if(br.t>=BREATH_SECS) br.t=0;
+  if(br.t>=br.len) br.t=0;
   const base=Date.now()-br.t*1000;   // follow the clock: background tabs slow intervals down
   $('#qPause').textContent='暫停';
   // let the hidden→shown screen render first so the circle actually animates
@@ -888,7 +1013,7 @@ function startBreath(){
     const t=Math.floor((Date.now()-base)/1000);
     if(t===br.t) return;
     br.t=t;
-    if(br.t>=BREATH_SECS){ stopBreath(); breathDone(); return; }
+    if(br.t>=br.len){ stopBreath(); breathDone(); return; }
     paintBreath();
   },200);
 }
@@ -899,23 +1024,120 @@ function stopBreath(paused){
 function breathDone(){
   S.st1.mindDone=true; persist();
   $('#qCircle').classList.remove('in','out');
-  $('#qCue').textContent='做得很好'; $('#qTime').textContent='一分鐘完成 ✓';
-  $('#qPause').textContent='再一分鐘';
+  $('#qCue').textContent='做得很好'; $('#qTime').textContent='完成 ✓';
+  $('#qPause').textContent='再一次';
   setTimeout(()=>{ if(flow==='quick'&&!br.iv&&cur().screens[stepIndex]==='s-q2'&&!$('#s-q2').classList.contains('hidden')) goStep(stepIndex+1); },1600);
 }
+const REST={
+  b60:{t:'跟著圓圈呼吸',l:'圓變大時吸氣，變小時慢慢吐氣。念頭來了，看著它走就好。',j:'呼吸 1 分鐘'},
+  b180:{t:'跟著圓圈呼吸',l:'圓變大時吸氣，變小時慢慢吐氣。覺得頭暈就先停下來，照平常的方式呼吸。',j:'呼吸 3 分鐘'},
+  ground:{t:'回到此時此地',l:'專心呼吸反而更緊，也很常見。改用感官，做完一項就點一下。',j:'看看四周（感官練習）'}
+};
+function pickRest(r,begin){
+  if(!REST[r]) r='b60';
+  if(br.iv) stopBreath();
+  if(S.rest!==r) S.st1.mindDone=false;
+  S.rest=r;
+  $('#restTitle').textContent=REST[r].t; $('#restLead').textContent=REST[r].l;
+  $$('#restSeg button').forEach(b=>{b.classList.toggle('on',b.dataset.r===r);b.setAttribute('aria-pressed',b.dataset.r===r);});
+  $('#breathBox').classList.toggle('hidden',r==='ground');
+  $('#groundBox').classList.toggle('hidden',r!=='ground');
+  if(r==='ground'){ buildGround(); return; }
+  br.len=r==='b180'?180:60;
+  if(begin){ br.t=0; startBreath(); }
+}
+function buildGround(){
+  const box=$('#groundBox'); box.innerHTML='';
+  GROUND.forEach(g=>{
+    const b=document.createElement('button'); b.type='button'; b.textContent=g;
+    b.classList.toggle('on',S.st1.mindDone); b.setAttribute('aria-pressed',S.st1.mindDone);
+    b.onclick=()=>{
+      b.setAttribute('aria-pressed',b.classList.toggle('on'));
+      const all=$$('button',box).every(x=>x.classList.contains('on'));
+      if(all&&!S.st1.mindDone) toast('你回到這裡了');
+      S.st1.mindDone=all; persist();
+    };
+    box.appendChild(b);
+  });
+}
+
+/* ---------- tension before / after ---------- */
+function buildTension(){
+  $$('.tension').forEach(box=>{
+    TENSION.forEach((name,i)=>{
+      const b=document.createElement('button'); b.type='button';
+      b.innerHTML=`<b>${i+1}</b>${name}`;
+      b.onclick=()=>{ const k=box.dataset.k; S.tension[k]=S.tension[k]===i+1?null:i+1; persist(); paintTension(); if(!$('#s-journal').classList.contains('hidden')) renderJournal(); };
+      box.appendChild(b);
+    });
+  });
+}
+function paintTension(){
+  $$('.tension').forEach(box=>$$('button',box).forEach((b,i)=>{
+    const on=S.tension[box.dataset.k]===i+1; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on);
+  }));
+  const {before:a,after:z}=S.tension; let msg='';
+  if(a&&z) msg = z<a ? `從 ${a} 到 ${z}，你讓自己鬆了一些。`
+    : z===a ? '和剛才一樣也沒關係。能停下來看看自己，就已經不一樣了。'
+    : '看見之後反而更有感覺，這很常見。想再安頓一下，或找人說說話，都可以。';
+  $$('[data-change]').forEach(x=>x.textContent=msg);
+}
+function buildActs(){
+  const box=$('#qActs'); box.innerHTML='';
+  ACTS.forEach(a=>{
+    const b=document.createElement('button'); b.type='button'; b.className='chip'; b.textContent=a;
+    b.onclick=()=>{ S.act=S.act===a?'':a; persist(); paintActs(); };
+    box.appendChild(b);
+  });
+}
+function paintActs(){ $$('#qActs .chip').forEach(b=>{const on=b.textContent===S.act;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);}); }
+
+/* ---------- when words sound dangerous ---------- */
+const DANGER=/想死|去死|不想活|活不下去|不想再活|自殺|輕生|自殘|傷害自己|割腕|結束生命|結束自己|了結自己|想消失|不在了比較好|活著沒(?:有)?意(?:思|義)/;
+function checkCare(){
+  const texts=[S.event,S.st1,S.st2,S.st3,S.st4,S.st5,S.ex].flatMap(o=>Object.values(o)).flat().filter(v=>typeof v==='string');
+  $('#careCard').classList.toggle('hidden',!texts.some(t=>DANGER.test(t)));
+}
+
+/* ---------- built-in suggestions ---------- */
+function careFor(emotions,text){
+  for(const e of emotions){ const c=CARE.find(c=>c.emos.includes(e)); if(c) return c; }
+  return CARE.find(c=>c.words.test(text))||null;
+}
+function localEmotions(text){
+  const t=text.replace(/[不沒][會是有]?(?=焦慮|擔心|緊張|害怕|生氣|難過|累)/g,'〇').replace(/〇../g,'');
+  const direct=EMOTIONS.filter(e=>t.includes(e));
+  const near=CARE.filter(c=>c.words.test(t)&&!c.emos.some(e=>direct.includes(e))).map(c=>c.emos[0]);
+  return [...direct,...near].slice(0,5);
+}
+function localOneClick(){
+  const e=S.event, c=careFor(e.emotions,e.situation)||CARE[0];
+  const quoted=e.situation.match(/(?:覺得|心裡|心想|念頭)[^。！？\n「『]{0,12}[「『]([^」』]+)[」』]/);
+  return { source:'local',
+    script:{positive:c.positive,why:c.why},
+    roles:{supplement:c.supplement,suggestion:c.suggestion,question:c.question},
+    language:{stimulus:e.situation.split(/[。！？\n]/)[0].trim().slice(0,60),emotion:e.emotions.join('、')||localEmotions(e.situation).join('、'),
+      thought:quoted?quoted[1]:'',reframe:c.reframe} };
+}
+
 function setSentence(v){
   S.st1.new=v; if(v) S.st1.script='walker';
   $('#q_sentence').value=v;
   $$('#qPhrases .phrase').forEach(b=>b.classList.toggle('on',b.textContent===v));
   persist();
 }
+let phraseList=PHRASES;
 function buildPhrases(){
   const box=$('#qPhrases'); box.innerHTML='';
-  PHRASES.forEach(p=>{
+  const c=careFor(S.event.emotions,S.event.situation);
+  phraseList=c?[...c.phrases,...PHRASES.slice(0,3)]:PHRASES;
+  phraseList.forEach(p=>{
     const b=document.createElement('button'); b.type='button'; b.className='phrase'; b.textContent=p;
+    b.classList.toggle('on',p===S.st1.new);
     b.onclick=()=>setSentence(p); box.appendChild(b);
   });
 }
+function paintAI(){ document.body.classList.toggle('no-ai',!hasAI()); }
 function hasAI(){ return ['gemini','openai','nvidia','claude'].some(p=>CFG[p]&&CFG[p].key); }
 async function quickAI(){
   const btn=$('#btnQuickAI'), e=S.event, orig=btn.innerHTML;
@@ -930,7 +1152,7 @@ async function quickAI(){
 }
 function renderQuickDone(){
   // a sentence nobody chose is offered, but not written into the 手記 as theirs
-  const s=(S.st1.new||'').trim()||PHRASES[0];
+  const s=(S.st1.new||'').trim()||phraseList[0];
   $('#qTake').textContent='「'+s+'」';
   persist();
 }
@@ -976,7 +1198,7 @@ function buildArchetypes(){
 const aiPanels=[];
 function mountAI(containerId, stageKey, label){
   const c=$('#'+containerId); if(!c) return;
-  c.innerHTML=`<button class="ai-btn" type="button">🌿 ${label||'請 AI 陪我想一想'}</button><div class="ai-out hidden"></div>`;
+  c.innerHTML=`<button class="ai-btn needs-ai" type="button">🌿 ${label||'請 AI 陪我想一想'}</button><div class="ai-out hidden"></div>`;
   const btn=$('.ai-btn',c), out=$('.ai-out',c);
   aiPanels.push(()=>{
     const t=S.ai[stageKey];
@@ -1011,7 +1233,7 @@ function stagePrompt(k){
   const map={
     event:`${base}\n請溫柔地陪他把這件事看得更清楚：分辨哪些是「客觀事件」、哪些是「他加上去的解讀」。給他 2～3 個覺察式的問題。`,
     stage1:`${base}\n他選的內在劇本：${S.st1.script==='prisoner'?'囚徒（習得性無助）':S.st1.script==='walker'?'行者':'未選'}。\n他改寫的新劇本：「${S.st1.new||'（尚未寫）'}」\n請陪他把「囚徒劇本」鬆動成「行者劇本」，肯定他已寫的部分，並用 2～3 個問題幫他看見「掙扎其實有用」的證據。`,
-    stage2:`${base}\n他的內在能量：母親（感性）${S.st2.mother}／父親（規則）${S.st2.father}。\n棋手三問——此刻感覺：「${S.st2.feel||'（未填）'}」；行為目的：「${S.st2.aim||'（未填）'}」。\n請陪他從「生活的棋子」變成「棋手」：幫他覺察行為背後的目的，並建議如何補充較弱的那一邊角色能量。`,
+    stage2:`${base}\n他的內在能量：母親（感性）${S.st2.mother}／父親（規則）${S.st2.father}。\n棋手三問——此刻感覺：「${S.st2.feel||'（未填）'}」；行為目的：「${S.st2.aim||'（未填）'}」；下一步：「${S.st2.move||'（未填）'}」。\n請陪他從「生活的棋子」變成「棋手」：幫他覺察行為背後的目的，並建議如何補充較弱的那一邊角色能量。`,
     stage3:`${base}\n刺激：「${S.st3.stim||'—'}」／情緒：「${S.st3.emo||'—'}」／想法：「${S.st3.thought||'—'}」。\n請幫他把「情緒」與「他這個人」分開（情緒只是路過的訊號，不是他的本質），用 2～3 個問題鬆動那個自動冒出的想法。`,
     stage4:`${base}\n他被貼的標籤：「${S.st4.label||'—'}」，來自：「${S.st4.source||'—'}」，對方可能的目的：「${S.st4.purpose||'—'}」。\n請提醒他：標籤反映的是「貼標籤者的需求」，而非他的真實。陪他把對方當成「一個帶著目的的普通人」，拿回人生主動權。`,
     stage5:`${base}\n化解對立三步——需求：「${S.st5.need||'—'}」／分享：「${S.st5.share||'—'}」／回應：「${S.st5.respond||'—'}」。\n請陪他辨認：這段關係的內耗，是不是來自「製造對立感」？幫他把指責的語言，轉成「先聽懂對方、再表達自己感受」的說法。`,
@@ -1080,13 +1302,13 @@ async function detectEmotions(){
   if(!text){ toast('先寫幾個字描述事件'); return; }
   const orig=btn.innerHTML; btn.disabled=true; btn.innerHTML='偵測中…';
   try{
-    const raw=await askRawAI(
+    const raw=hasAI()?await askRawAI(
       `請閱讀這段事件描述，判斷當事人此刻可能有的情緒。只回傳一個 JSON 陣列，內含 2～5 個繁體中文情緒詞（每個 2～4 字），除了 JSON 陣列外不要任何文字。\n描述：「${text}」`,
-      '你是情緒辨識助手，只輸出 JSON 陣列，例如 ["焦慮","委屈","無力"]。');
-    const list=parseEmoList(raw);
+      '你是情緒辨識助手，只輸出 JSON 陣列，例如 ["焦慮","委屈","無力"]。'):null;
+    const list=raw===null?localEmotions(text):parseEmoList(raw);
     if(list.length===0) toast('沒偵測到明確情緒，請手動選');
     else { list.forEach(selectEmotion); toast('已標出 '+list.length+' 種情緒，可再增減'); }
-  }catch(e){ toast('偵測失敗：'+String(e.message||e).slice(0,40)); }
+  }catch(e){ const list=localEmotions(text); list.forEach(selectEmotion); toast(list.length?'AI 連不上，先用內建方式標出 '+list.length+' 種':'AI 連不上，請手動選'); }
   finally{ btn.disabled=false; btn.innerHTML=orig; }
 }
 function parseEmoList(raw){
@@ -1100,15 +1322,18 @@ function parseEmoList(raw){
 async function generateOneClick(){
   const btn=$('#btnOneClick'), out=$('#oneclickOut'), e=S.event;
   if(!(e.situation||'').trim()){ toast('先描述一下事件，建議才會貼近你'); return; }
-  const orig=btn.innerHTML; btn.disabled=true; btn.innerHTML='AI 正在依架構思考…';
+  const local=note=>{ const d=localOneClick(); if(note) d.note=note; S.ai.oneclick=d; persist(); renderOneClick(d); };
+  if(!hasAI()){ local(); return; }
+  const mine=S, orig=btn.innerHTML; btn.disabled=true; btn.innerHTML='AI 正在依架構思考…';
   out.innerHTML=`<div class="ai-out"><div class="who">一鍵鬆弛建議</div><div class="ai-loading dots-anim">正在依「劇本 → 角色 → 語言」架構產生建議</div></div>`;
   try{
     const prompt=`使用者遇到一件讓自己緊繃的事。請依「鬆弛感」內在重建架構，一次給出具體、溫柔、可操作的建議。\n\n【事件】${e.situation}\n【情緒】${(e.emotions||[]).join('、')||'（未填）'}\n【身體感受】${e.body||'（未填）'}\n\n只回傳 JSON（不要 markdown、不要多餘文字），每個欄位用繁體中文、簡短口語：\n{\n "script":{"positive":"把可能的『囚徒劇本(掙扎無用)』改寫成一句正向的『行者劇本』","why":"一句話說明為什麼這樣看更鬆弛"},\n "roles":{"supplement":"母親(感性) 或 父親(規則)，二選一，指出較需要補的一邊","suggestion":"對應的一個具體小建議","question":"一個棋手覺察提問，幫他看見行為背後的目的"},\n "language":{"stimulus":"把事件濃縮成一句客觀刺激","emotion":"主要情緒","thought":"自動冒出的想法","reframe":"把情緒與『我這個人』分開的一句話"}\n}`;
     const raw=await askRawAI(prompt, SYS+'\n本次只輸出一個 JSON 物件，不要加任何說明或 markdown 標記。');
+    if(S!==mine) return;
     const data=parseOneClick(raw);
     if(!data){ out.innerHTML=`<div class="ai-out"><div class="who">建議</div>${escapeHtml(raw)}</div>`; }
     else { S.ai.oneclick=data; persist(); renderOneClick(data); }
-  }catch(err){ out.innerHTML=`<div class="ai-out"><div class="who">連線問題</div>${escapeHtml(err.message||String(err))}\n\n請點右上角 ⚙ 檢查金鑰。</div>`; }
+  }catch(err){ if(S===mine) local('AI 連不上，先給你內建的建議。可到 ⚙ 檢查金鑰。'); }
   finally{ btn.disabled=false; btn.innerHTML=orig; }
 }
 function parseOneClick(raw){
@@ -1124,6 +1349,7 @@ function renderOneClick(d){
   out.innerHTML=`
     <div class="oc-card">
       <div class="oc-head">🌿 你的鬆弛建議</div>
+      ${d.note?`<div class="oc-sec"><div class="oc-sub">${g(d.note)}</div></div>`:''}
       <div class="oc-sec">
         <div class="oc-t"><span class="oc-num">1</span> 改寫內在劇本 · 正向劇本</div>
         <div class="oc-body"><span class="em">「${g(sc.positive)}」</span></div>
@@ -1136,11 +1362,11 @@ function renderOneClick(d){
       </div>
       <div class="oc-sec">
         <div class="oc-t"><span class="oc-num">3</span> 重組內在語言</div>
-        <div class="oc-body">刺激：${g(la.stimulus)}　→　情緒：${g(la.emotion)}　→　想法：${g(la.thought)}</div>
+        <div class="oc-body">${[['刺激',la.stimulus],['情緒',la.emotion],['想法',la.thought]].filter(x=>x[1]).map(x=>x[0]+'：'+g(x[1])).join('<br>')}</div>
         ${la.reframe?`<div class="oc-sub">試著這樣對自己說：<span class="em">${g(la.reframe)}</span></div>`:''}
       </div>
       <div class="oc-apply">
-        <button class="btn btn-ghost grow" type="button" id="btnApplyOC">一鍵套用到各階段 →</button>
+        <button class="btn btn-ghost grow" type="button" id="btnApplyOC">帶入第 1、3 階的空白處</button>
       </div>
     </div>`;
   $('#btnApplyOC').onclick=()=>applyOneClick(d);
@@ -1183,8 +1409,8 @@ function goStep(i){
     $('#navbar').classList.remove('hidden');
     $('#btnNext').textContent = last?'完成 ✓':(stepIndex===screens.length-2?'生成手記 →':'下一步 →');
   }
-  if(id==='s-q2'){ if(br.t<BREATH_SECS) startBreath(); } else if(br.iv) stopBreath(true);
-  if(id==='s-q3') $('#btnQuickAI').classList.toggle('hidden',!hasAI());
+  if(id==='s-q2'){ pickRest(S.rest||'b60'); if(S.rest!=='ground'&&!S.st1.mindDone) startBreath(); } else if(br.iv) stopBreath(true);
+  if(id==='s-q3') buildPhrases();
   if(id==='s-qdone') renderQuickDone();
   if(id==='s-journal') renderJournal();
   persist();
@@ -1208,21 +1434,48 @@ function goWelcome(){
 }
 
 /* Kept sessions are worth nothing if there is no way back to them. */
+let pastAll=false;
 function renderPast(){
   const list=loadSessions().slice().reverse();
   const wrap=$('#pastWrap');
   if(!list.length){wrap.classList.add('hidden');return;}
   wrap.classList.remove('hidden');
   $('#pastCount').textContent=`${list.length} 次`;
-  $('#pastList').innerHTML=list.map(x=>{
+  renderLook(list);
+  const more=$('#btnPastAll'); more.classList.toggle('hidden',list.length<=5);
+  more.textContent=pastAll?'只看最近 5 則':`看全部 ${list.length} 則`;
+  $('#pastList').innerHTML=(pastAll?list:list.slice(0,5)).map(normalize).map(x=>{
     const when=new Date(x.updatedAt||x.createdAt||Date.now())
       .toLocaleString('zh-TW',{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'});
-    const txt=(x.event&&x.event.situation)||(x.st4&&x.st4.reframe)||x.summary||'（未填寫事件）';
-    return `<button class="past-item" data-id="${escapeHtml(x.id)}">`+
-           `<span class="past-when">${when}</span>`+
-           `<span class="past-txt">${escapeHtml(txt)}</span></button>`;
+    const txt=x.event.situation||x.st1.new||x.event.emotions.join('、')||x.st4.reframe||x.summary||'（沒有寫下事件）';
+    const t=x.tension.before&&x.tension.after?` · 緊繃 ${x.tension.before} → ${x.tension.after}`:'';
+    return `<div class="past-row"><button class="past-item" type="button" data-id="${escapeHtml(x.id)}">`+
+           `<span class="past-when">${when} · ${x.mode==='quick'?'3 分鐘':'五階'}${t}</span>`+
+           `<span class="past-txt">${escapeHtml(txt)}</span></button>`+
+           `<button class="past-del" type="button" data-id="${escapeHtml(x.id)}">刪除</button></div>`;
   }).join('');
   $$('#pastList .past-item').forEach(b=>b.onclick=()=>openSession(b.dataset.id));
+  $$('#pastList .past-del').forEach(b=>b.onclick=()=>{
+    if(!b.classList.contains('sure')){   // a second tap, since this cannot be undone
+      b.classList.add('sure'); b.textContent='確定刪除';
+      setTimeout(()=>{ b.classList.remove('sure'); b.textContent='刪除'; },3500); return;
+    }
+    if(S.id===b.dataset.id) useSession(BLANK());
+    removeSession(b.dataset.id); toast('已刪除這則手記'); goWelcome();
+  });
+}
+/* What a few 手記 say together. Three is the least that can show a pattern. */
+function renderLook(list){
+  const box=$('#pastLook'), all=list.map(normalize), lines=[];
+  if(all.length>=3){
+    const count={}; all.forEach(x=>x.event.emotions.forEach(e=>count[e]=(count[e]||0)+1));
+    const top=Object.entries(count).filter(x=>x[1]>1).sort((a,b)=>b[1]-a[1]).slice(0,2).map(x=>`${x[0]}（${x[1]} 次）`);
+    if(top.length) lines.push('最常來拜訪的情緒：'+top.join('、'));
+    const both=all.filter(x=>x.tension.before&&x.tension.after), eased=both.filter(x=>x.tension.after<x.tension.before).length;
+    if(both.length>=3) lines.push(`${both.length} 次裡有 ${eased} 次，寫完之後比較鬆`);
+  }
+  box.classList.toggle('hidden',!lines.length);
+  box.innerHTML=lines.map(escapeHtml).join('<br>');
 }
 function openSession(id){
   const found=loadSessions().find(x=>x.id===id);
@@ -1232,7 +1485,8 @@ function openSession(id){
 }
 function resumeCurrent(review){
   flow = S.mode==='quick' ? 'quick' : 'deep';
-  br.t = S.st1.mindDone ? BREATH_SECS : 0;
+  br.t = 0; $('#qCue').textContent='準備'; $('#qTime').textContent='';
+  $('#qPause').textContent=S.st1.mindDone?'再一次':'暫停';
   timers.forEach(t=>t.reset());
   buildRail(); hydrate();
   const last=cur().screens.length-1, at=review?last:S.step;
@@ -1248,7 +1502,6 @@ function hydrate(){
   $('#ev_situation').value=S.event.situation;
   $('#q_situation').value=S.event.situation;
   $('#q_sentence').value=S.st1.new;
-  $$('#qPhrases .phrase').forEach(b=>b.classList.toggle('on',b.textContent===S.st1.new));
   $('#ev_body').value=S.event.body;
   buildEmotions();
   $('#oneclickOut').innerHTML=''; if(S.ai.oneclick) renderOneClick(S.ai.oneclick);
@@ -1257,9 +1510,9 @@ function hydrate(){
   const arche=ARCHETYPES.find(a=>a.k===S.locate.archetype);
   $('#arche_rx').classList.toggle('hidden',!arche);
   $('#arche_rx').innerHTML=arche?`<div class="who">你的處方</div>${arche.rx}`:'';
-  $$('#scriptOpts .opt').forEach(x=>x.classList.toggle('on',x.dataset.v===S.st1.script));
   $('#st1_new').value=S.st1.new;
   $('#s_mother').value=S.st2.mother; $('#s_father').value=S.st2.father; updateRole();
+  paintTension(); paintActs(); buildPhrases(); paintScript(); checkCare(); $('#st2_move').value=S.st2.move;
   $('#st2_feel').value=S.st2.feel; $('#st2_aim').value=S.st2.aim;
   $('#st3_stim').value=S.st3.stim; $('#st3_emo').value=S.st3.emo; $('#st3_reframe').value=S.st3.reframe;
   $('#st3_thought').value=S.st3.thought; $('#st3_praise').value=S.st3.praise;
@@ -1267,6 +1520,11 @@ function hydrate(){
   $('#st5_need').value=S.st5.need;$('#st5_share').value=S.st5.share;$('#st5_respond').value=S.st5.respond;
   $('#ex_anti').value=S.ex.anti;$('#ex_mistake').value=S.ex.mistake;$('#s_desire').value=S.ex.desire;$('#s_reason').value=S.ex.reason;$('#ex_boundary').value=S.ex.boundary;updateDrive();
   hydrating=false;
+}
+
+function paintScript(){
+  $$('#scriptOpts .opt').forEach(x=>{const on=x.dataset.v===S.st1.script;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on);});
+  const n=SCRIPT_NOTE[S.st1.script]; $('#scriptNote').classList.toggle('hidden',!n); $('#scriptNote').textContent=n||'';
 }
 
 /* ---------- matrix / sliders ---------- */
@@ -1329,32 +1587,36 @@ function makeTimer(btnSel,timeSel,seconds,breathSel,startLabel,onDone){
 function je(label,val){
   const v=(val==null||val==='')?'（未填）':val;
   const empty=(val==null||val==='')?' empty':'';
+  if(empty) return '';   // only what was actually written: a page of 未填 reads like a failed test
   return `<div class="je"><div class="jl">${label}</div><div class="jv${empty}">${escapeHtml(String(v))}</div></div>`;
 }
 function journalData(){
+  const tens=()=>je('緊繃程度（1 到 5）',S.tension.before&&S.tension.after?`${S.tension.before} → ${S.tension.after}`:S.tension.before||S.tension.after||'');
   const e=S.event, a=ARCHETYPES.find(x=>x.k===S.locate.archetype);
   const scriptName=S.st1.script==='prisoner'?'囚徒的劇本':S.st1.script==='walker'?'行者的劇本':'';
-  if(S.mode==='quick') return [
+  const keep=list=>list.map(([h,i])=>[h,i.filter(Boolean)]).filter(([,i])=>i.length);
+  if(S.mode==='quick') return keep([
     ['說出來', [je('發生了什麼',e.situation),je('情緒',(e.emotions||[]).join('、'))]],
-    ['呼吸', [je('一分鐘呼吸',S.st1.mindDone?'完成 ✓':'')]],
-    ['換一句話', [je('帶走的一句話',S.st1.new)]],
-  ];
-  return [
+    ['安頓身體', [je((REST[S.rest]||REST.b60).j,S.st1.mindDone?'完成 ✓':''),tens()]],
+    ['換一句話', [je('帶走的一句話',S.st1.new),je('接下來的一件小事',S.act)]],
+  ]);
+  return keep([
     ['起點 · 事件', [je('發生了什麼',e.situation),je('情緒',(e.emotions||[]).join('、')),je('身體感受',e.body)]],
     ['定位 · 動態平衡', [je('內在平和 / 外部應對',S.locate.set?`${S.locate.inner} / ${S.locate.outer}`:''),je('內在原型',a?`${a.t}（${a.en}）`:'')]],
     ['第一階 · 改寫內在劇本', [je('我原本的劇本',scriptName),je('改寫後的行者之語',S.st1.new)]],
-    ['第二階 · 重建內在角色', [je('感性 / 規則能量',S.st2.set?`母親 ${S.st2.mother} · 父親 ${S.st2.father}`:''),je('此刻的感覺',S.st2.feel),je('行為的真正目的',S.st2.aim)]],
+    ['第二階 · 重建內在角色', [je('感性 / 規則能量',S.st2.set?`母親 ${S.st2.mother} · 父親 ${S.st2.father}`:''),je('此刻的感覺',S.st2.feel),je('行為的真正目的',S.st2.aim),je('我的下一步',S.st2.move)]],
     ['第三階 · 重組內在語言', [je('刺激',S.st3.stim),je('情緒',S.st3.emo),je('想法',S.st3.thought),je('分開來說',S.st3.reframe),je('今天誇獎自己',S.st3.praise)]],
     ['第四階 · 撕掉標籤', [je('被貼的標籤',S.st4.label),je('來源',S.st4.source),je('對方的需求',S.st4.purpose),je('去神聖化改寫',S.st4.reframe)]],
     ['第五階 · 終止耗能關係', [je('① 釐清需求',S.st5.need),je('② 真實分享',S.st5.share),je('③ 深度回應',S.st5.respond)]],
     ['外化力量 · 落地', [je('反脆弱：這件事能磨練我',S.ex.anti),je('允許犯錯：對焦到',S.ex.mistake),je('慾望 / 理性',S.ex.set?`${S.ex.desire} / ${S.ex.reason}`:''),je('我的界限',S.ex.boundary)]],
-  ];
+    ['現在的我', [tens()]],
+  ]);
 }
 function renderJournal(){
   let html='';
   journalData().forEach(([h,items])=>{ html+=`<h3>${h}</h3>`+items.join(''); });
   if(S.summary) html+=`<h3>🌿 鬆弛小結</h3><div class="jv">${escapeHtml(S.summary)}</div>`;
-  $('#journalBody').innerHTML=html;
+  $('#journalBody').innerHTML=html||'<div class="jv empty">這次還沒有寫下什麼。點上方任何一步，隨時可以回去補。</div>';
 }
 function journalText(){
   let out=`鬆弛感 · 內在重建手記\n書寫時間：${new Date(S.createdAt).toLocaleString('zh-TW')}\n${'='.repeat(30)}\n`;
@@ -1372,11 +1634,38 @@ function journalText(){
 // local date: toISOString() is UTC, which is yesterday until 8 a.m. in Taiwan
 function dayStamp(iso){const d=new Date(iso),p=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`;}
 function download(){
-  const blob=new Blob([journalText()],{type:'text/plain;charset=utf-8'});
-  const url=URL.createObjectURL(blob); const a=document.createElement('a');
-  a.href=url; a.download=`鬆弛手記_${dayStamp(S.createdAt)}.txt`;
-  document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),1000);
+  saveFile(`鬆弛手記_${dayStamp(S.createdAt)}.txt`,journalText(),'text/plain;charset=utf-8');
   toast('已下載手記');
+}
+async function copyJournal(){
+  const text=journalText();
+  try{ await navigator.clipboard.writeText(text); }
+  catch(e){   // older browsers, or a page opened as a file
+    const t=document.createElement('textarea'); t.value=text; document.body.appendChild(t); t.select();
+    const ok=document.execCommand('copy'); t.remove(); if(!ok){ toast('無法複製，請改用下載'); return; }
+  }
+  toast('已複製手記');
+}
+function saveFile(name,text,type){
+  const url=URL.createObjectURL(new Blob([text],{type})); const a=document.createElement('a');
+  a.href=url; a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function exportBackup(){
+  const list=loadSessions(); if(!list.length){ toast('還沒有手記可以備份'); return; }
+  saveFile(`鬆弛手記備份_${dayStamp(new Date())}.json`,JSON.stringify({app:'zen-strength-reflection',sessions:list},null,1),'application/json');
+  toast(`已匯出 ${list.length} 則手記`);
+}
+async function importBackup(file){
+  let items;
+  try{ items=JSON.parse(await file.text()).sessions; if(!Array.isArray(items)) throw 0; }
+  catch(e){ toast('這不是手記的備份檔'); return; }
+  const byId=new Map(loadSessions().map(s=>[s.id,s])); let n=0;
+  items.filter(sessionHasContent).map(normalize).forEach(s=>{
+    const have=byId.get(s.id);
+    if(!have||(s.updatedAt||'')>(have.updatedAt||'')){ byId.set(s.id,s); n++; }
+  });
+  saveSessions([...byId.values()].sort((a,b)=>(a.createdAt||'')<(b.createdAt||'')?-1:1));
+  toast(n?`已匯入 ${n} 則手記`:'這些手記都已經在這裡了'); renderPast();
 }
 async function saveCloud(){
   const st=$('#cloudStatus');
@@ -1407,7 +1696,7 @@ function saveSettings(){
   CFG.nvidia={key:$('#k_nvidia').value.trim(),model:$('#m_nvidia').value.trim()||SETTINGS_DEFAULT.nvidia.model};
   CFG.claude={key:$('#k_claude').value.trim(),model:$('#m_claude').value.trim()||SETTINGS_DEFAULT.claude.model};
   CFG.gas=$('#k_gas').value.trim();
-  persistCfg(); $('#settingsModal').classList.add('hidden'); toast('設定已儲存');
+  persistCfg(); paintAI(); $('#settingsModal').classList.add('hidden'); toast('設定已儲存');
 }
 
 /* ---------- util ---------- */
@@ -1417,13 +1706,13 @@ function toast(msg){let t=$('#toast');if(t)t.remove();t=document.createElement('
 
 /* ---------- wire everything ---------- */
 function bindInputs(){
-  const bind=(sel,fn)=>{const el=$(sel);if(el)el.addEventListener('input',()=>{fn(el.value);persist();});};
+  const bind=(sel,fn)=>{const el=$(sel);if(el)el.addEventListener('input',()=>{fn(el.value);persist();checkCare();});};
   bind('#ev_situation',v=>S.event.situation=v);
   bind('#q_situation',v=>S.event.situation=v);
   bind('#q_sentence',v=>{S.st1.new=v; if(v)S.st1.script='walker'; $$('#qPhrases .phrase').forEach(b=>b.classList.toggle('on',b.textContent===v));});
   bind('#ev_body',v=>S.event.body=v);
   bind('#st1_new',v=>S.st1.new=v);
-  bind('#st2_feel',v=>S.st2.feel=v); bind('#st2_aim',v=>S.st2.aim=v);
+  bind('#st2_feel',v=>S.st2.feel=v); bind('#st2_aim',v=>S.st2.aim=v); bind('#st2_move',v=>S.st2.move=v);
   bind('#st3_stim',v=>S.st3.stim=v); bind('#st3_emo',v=>S.st3.emo=v); bind('#st3_thought',v=>S.st3.thought=v); bind('#st3_reframe',v=>S.st3.reframe=v); bind('#st3_praise',v=>S.st3.praise=v);
   bind('#st4_label',v=>S.st4.label=v);bind('#st4_source',v=>S.st4.source=v);bind('#st4_purpose',v=>S.st4.purpose=v);bind('#st4_reframe',v=>S.st4.reframe=v);
   bind('#st5_need',v=>S.st5.need=v);bind('#st5_share',v=>S.st5.share=v);bind('#st5_respond',v=>S.st5.respond=v);
@@ -1438,12 +1727,13 @@ function bindInputs(){
 
   $$('#scriptOpts .opt').forEach(b=>b.onclick=()=>{
     S.st1.script=b.dataset.v;
-    $$('#scriptOpts .opt').forEach(x=>x.classList.toggle('on',x===b)); persist();
+    paintScript(); persist();
   });
 }
 
 function init(){
-  buildRail(); buildEmotions(); buildArchetypes(); buildPhrases();
+  buildRail(); buildEmotions(); buildArchetypes(); buildTension(); buildActs(); paintAI();
+  $$('#restSeg button').forEach(b=>b.onclick=()=>pickRest(b.dataset.r,true));
   makeTimer('#mindBtn','#mindTime',60,'#breath','開始',()=>{S.st1.mindDone=true;persist();toast('一分鐘的覺察，完成了。');});
   makeTimer('#valveBtn','#valveTime',300,'#breath3','開始 5 分鐘',()=>{S.st3.valveDone=true;persist();toast('情緒電台，關閉。');});
   bindInputs();
@@ -1460,7 +1750,7 @@ function init(){
   mountAI('ai-external','external','請 AI 陪我把鬆弛落地');
 
   // nav
-  $('#btnQuick').onclick=()=>{useSession(BLANK());br.t=0;startFlow('quick');};
+  $('#btnQuick').onclick=()=>{useSession(BLANK());br.t=0;$('#qPause').textContent='暫停';startFlow('quick');};
   $('#btnStart').onclick=()=>{useSession(BLANK());startFlow('deep');};
   $('#btnResume').onclick=()=>{const c=currentStored();if(c){useSession(normalize(c));resumeCurrent(false);}};
   $('#btnNext').onclick=()=>{ if(stepIndex>=cur().screens.length-1){toast('走完了。願你由內而外地強大。');goWelcome();} else goStep(stepIndex+1); };
@@ -1482,6 +1772,11 @@ function init(){
   // journal
   $('#btnDownload').onclick=download;
   $('#btnCloud').onclick=saveCloud;
+  $('#btnCopy').onclick=$('#btnQuickCopy').onclick=copyJournal;
+  $('#btnExport').onclick=exportBackup;
+  $('#btnImport').onclick=()=>$('#importFile').click();
+  $('#importFile').onchange=e=>{ const file=e.target.files[0]; e.target.value=''; if(file) importBackup(file); };
+  $('#btnPastAll').onclick=()=>{ pastAll=!pastAll; renderPast(); };
   $('#btnAiSummary').onclick=async()=>{
     const out=$('#summaryOut'); out.classList.remove('hidden');
     out.innerHTML=`<div class="who">AI 鬆弛小結</div><div class="ai-loading dots-anim">正在為你收束今天</div>`;
