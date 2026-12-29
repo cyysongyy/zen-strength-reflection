@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>鬆弛感・內在重建｜越放鬆，越強大</title>
+<meta name="description" content="緊繃的時候，用三分鐘說出來、安頓身體、換一句話。也有完整的五階內在重建練習。">
+<meta name="theme-color" content="#dbe3d5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1b231d" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="鬆弛感・內在重建">
+<meta property="og:description" content="緊繃的時候，給自己三分鐘。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23dbe3d5'/%3E%3Cg fill='%233a5a40'%3E%3Cellipse cx='16' cy='25' rx='11' ry='3.4'/%3E%3Cellipse cx='16' cy='18' rx='8' ry='3' fill='%236f8f60'/%3E%3Cellipse cx='16' cy='12' rx='5.4' ry='2.5'/%3E%3Cellipse cx='16' cy='7' rx='3' ry='1.8' fill='%236f8f60'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
@@ -12,15 +18,28 @@
   --bg1:#dbe3d5; --bg2:#cbd7c3; --grid:rgba(58,90,64,.09);
   --paper:#f4f2e9; --paper2:#eef0e5; --line:#d6d8c8;
   --green:#3a5a40; --green-d:#2b4130; --green-l:#6f8f60; --green-soft:#e5ecdf;
-  --ink:#2a2e29; --muted:#697065; --muted2:#8b9184;
+  --ink:#2a2e29; --muted:#565c52; --muted2:#626859;
+  --field:#fdfdf8; --hover:#fff; --accent:#4c6b40; --fill:#3a5a40; --fill-h:#2b4130; --care:#fbf6ea;
+  --bar1:rgba(219,227,213,.94); --bar2:rgba(219,227,213,.8); --nav:rgba(203,215,195,.95);
   --gold:#b98f4a; --danger:#b5573e;
   --shadow:0 8px 30px rgba(43,65,48,.10);
   --radius:16px;
   --serif:'Noto Serif TC',serif;
   --sans:'Noto Sans TC',system-ui,-apple-system,"Segoe UI",Roboto,"PingFang TC","Microsoft JhengHei",sans-serif;
 }
+@media (prefers-color-scheme:dark){:root{
+  color-scheme:dark;
+  --bg1:#1b231d; --bg2:#151b17; --grid:rgba(200,220,195,.035);
+  --paper:#232c25; --paper2:#28322a; --line:#3d4a3f;
+  --green:#9dbf8f; --green-d:#cfe0c6; --green-l:#7d9d6f; --green-soft:#2e3b30;
+  --ink:#e9ece4; --muted:#b9c1b3; --muted2:#a3ac9d;
+  --field:#1d251f; --hover:#2d382f; --accent:#a9c79b; --fill:#4a7050; --fill-h:#577f5d; --care:#352e1e;
+  --gold:#c9a25f; --danger:#b5573e; --bar1:rgba(27,35,29,.95); --bar2:rgba(27,35,29,.85); --nav:rgba(21,27,23,.95);
+  --shadow:0 8px 30px rgba(0,0,0,.3);
+}}
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
+html{background:var(--bg2)}
 body{
   font-family:var(--sans); color:var(--ink); line-height:1.65;
   background:
@@ -34,29 +53,30 @@ h1,h2,h3,.serif{font-family:var(--serif)}
 .wrap{max-width:760px;margin:0 auto;padding:18px 18px 120px}
 .hidden{display:none!important}
 button{font-family:inherit;cursor:pointer}
-textarea,input,select{font-family:inherit;font-size:15px}
+textarea,input,select{font-family:inherit;font-size:16px}  /* below 16px, iPhones zoom in on focus */
 
 /* ---------- top bar / progress rail ---------- */
 .topbar{position:sticky;top:0;z-index:30;backdrop-filter:blur(8px);
-  background:linear-gradient(180deg,rgba(219,227,213,.92),rgba(219,227,213,.55));
+  background:linear-gradient(180deg,var(--bar1),var(--bar2));
   border-bottom:1px solid rgba(58,90,64,.12)}
 .topbar-in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:10px 16px}
 .brand{display:flex;align-items:center;gap:9px;font-family:var(--serif);font-weight:700;color:var(--green-d);font-size:16px;white-space:nowrap}
 .brand svg{flex:0 0 auto}
 .spacer{flex:1}
-.icon-btn{border:1px solid var(--line);background:var(--paper);border-radius:10px;width:38px;height:38px;display:grid;place-items:center;color:var(--green-d);font-size:17px}
-.icon-btn:hover{background:#fff}
+.icon-btn{border:1px solid var(--line);background:var(--paper);border-radius:10px;width:44px;height:44px;display:grid;place-items:center;color:var(--green-d);font-size:17px}
+.icon-btn:hover{background:var(--hover)}
 
 .rail{max-width:760px;margin:0 auto;display:flex;gap:4px;padding:0 12px 10px;overflow-x:auto;scrollbar-width:none}
 .rail::-webkit-scrollbar{display:none}
-.rail-step{flex:1 0 auto;min-width:52px;text-align:center;opacity:.5;transition:.25s}
+.rail-step{flex:1 0 auto;min-width:52px;text-align:center;transition:.25s;border:none;background:none;padding:4px 0 0;color:inherit}
+.rail-step:disabled{cursor:default}
+.rail-step:disabled .dot{border-style:dashed;background:transparent}
 .rail-step .dot{width:26px;height:26px;margin:0 auto 3px;border-radius:50%;border:2px solid var(--green-l);
   background:var(--paper);display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--green-d)}
-.rail-step .lbl{font-size:10px;color:var(--muted);white-space:nowrap}
-.rail-step.active{opacity:1}
-.rail-step.active .dot{background:var(--green);border-color:var(--green);color:#fff;box-shadow:0 0 0 4px var(--green-soft)}
-.rail-step.done{opacity:.9}
-.rail-step.done .dot{background:var(--green-l);border-color:var(--green-l);color:#fff}
+.rail-step .lbl{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.rail-step.active .lbl{color:var(--green-d);font-weight:700}
+.rail-step.active .dot{background:var(--fill);border-color:var(--green);color:#fff;box-shadow:0 0 0 4px var(--green-soft)}
+.rail-step.done .dot{background:var(--accent);border-color:var(--accent);color:var(--paper)}
 
 /* ---------- past sessions ---------- */
 .past{margin-top:18px;border-top:1px solid var(--line);padding-top:14px;text-align:left}
@@ -64,8 +84,8 @@ textarea,input,select{font-family:inherit;font-size:15px}
 .past-item{display:flex;flex-direction:column;gap:2px;width:100%;text-align:left;
   border:1px solid var(--line);background:var(--paper);border-radius:12px;
   padding:9px 12px;margin-bottom:6px;color:var(--ink)}
-.past-item:hover{background:#fff;border-color:var(--green-l)}
-.past-when{font-size:11px;color:var(--muted2)}
+.past-item:hover{background:var(--hover);border-color:var(--green-l)}
+.past-when{font-size:12px;color:var(--muted2)}
 .past-txt{font-size:13.5px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 
@@ -73,7 +93,7 @@ textarea,input,select{font-family:inherit;font-size:15px}
 .screen{animation:fade .4s ease}
 @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);margin-bottom:16px}
-.kicker{font-size:12.5px;letter-spacing:2px;color:var(--green-l);font-weight:700;text-transform:uppercase}
+.kicker{font-size:12.5px;letter-spacing:2px;color:var(--accent);font-weight:700;text-transform:uppercase}
 h1.title{font-size:clamp(26px,6vw,38px);line-height:1.25;margin:6px 0 10px;color:var(--green-d)}
 h2.stage-h{font-size:clamp(21px,4.6vw,27px);margin:4px 0 4px;color:var(--green-d)}
 .lead{color:var(--muted);font-size:15px;margin:2px 0 0}
@@ -81,19 +101,19 @@ h2.stage-h{font-size:clamp(21px,4.6vw,27px);margin:4px 0 4px;color:var(--green-d
 .hint{font-size:13px;color:var(--muted2);margin:4px 0 0}
 label.fld{display:block;margin:14px 0 0}
 label.fld .q{margin-top:0}
-textarea,input[type=text]{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fdfdf8;color:var(--ink);resize:vertical}
+textarea,input[type=text],input[type=password]{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--field);color:var(--ink);resize:vertical}
 textarea:focus,input:focus{outline:none;border-color:var(--green-l);box-shadow:0 0 0 3px var(--green-soft)}
 textarea{min-height:84px}
 
 /* chips */
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.chip{border:1px solid var(--line);background:#fdfdf8;border-radius:999px;padding:7px 14px;font-size:14px;color:var(--muted)}
-.chip.on{background:var(--green);color:#fff;border-color:var(--green)}
+.chip{border:1px solid var(--line);background:var(--field);border-radius:999px;min-height:44px;padding:7px 16px;font-size:14px;color:var(--muted)}
+.chip.on{background:var(--fill);color:#fff;border-color:var(--green)}
 
 /* option cards */
 .opts{display:grid;gap:10px;margin-top:10px}
 @media(min-width:560px){.opts.two{grid-template-columns:1fr 1fr}}
-.opt{border:1.5px solid var(--line);background:#fdfdf8;border-radius:14px;padding:14px 16px;transition:.2s;text-align:left}
+.opt{border:1.5px solid var(--line);background:var(--field);border-radius:14px;padding:14px 16px;transition:.2s;text-align:left}
 .opt:hover{border-color:var(--green-l)}
 .opt.on{border-color:var(--green);background:var(--green-soft);box-shadow:0 0 0 2px var(--green-soft)}
 .opt .ot{font-weight:700;font-family:var(--serif);font-size:16px;color:var(--green-d);display:flex;align-items:center;gap:8px}
@@ -103,26 +123,27 @@ textarea{min-height:84px}
 .slider-row{margin-top:14px}
 .slider-row .rowtop{display:flex;justify-content:space-between;font-size:14px;font-weight:600;color:var(--ink)}
 .slider-row .val{color:var(--green);font-family:var(--serif)}
-input[type=range]{width:100%;-webkit-appearance:none;height:6px;border-radius:6px;background:linear-gradient(90deg,var(--green-l),var(--green-soft));margin-top:8px}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--green);border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+input[type=range]{width:100%;-webkit-appearance:none;height:30px;background:linear-gradient(90deg,var(--green-l),var(--line)) center/100% 6px no-repeat;border-radius:6px;margin-top:2px}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--fill);border:3px solid #fff}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:var(--fill);border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.2)}
 .readout{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--green-soft);border:1px dashed var(--green-l);font-size:14px;color:var(--green-d)}
 .readout b{font-family:var(--serif)}
 
 /* quadrant */
-.matrix{position:relative;margin:14px auto 4px;width:100%;max-width:320px;aspect-ratio:1;border:1px solid var(--line);border-radius:12px;background:#fdfdf8;overflow:hidden}
+.matrix{position:relative;margin:14px auto 4px;width:100%;max-width:320px;aspect-ratio:1;border:1px solid var(--line);border-radius:12px;background:var(--field);overflow:hidden}
 .matrix .axis{position:absolute;background:var(--muted2);opacity:.5}
 .matrix .ax-x{left:0;right:0;top:50%;height:1px}
 .matrix .ax-y{top:0;bottom:0;left:50%;width:1px}
-.matrix .qd{position:absolute;font-size:11px;color:var(--muted2);width:48%;text-align:center;padding:6px}
+.matrix .qd{position:absolute;font-size:12px;color:var(--muted2);width:48%;text-align:center;padding:6px}
 .matrix .q1{top:4px;right:0}.matrix .q2{top:4px;left:0}
 .matrix .q3{bottom:4px;left:0}.matrix .q4{bottom:4px;right:0}
-.matrix .dotme{position:absolute;width:18px;height:18px;border-radius:50%;background:var(--green);border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.25);transform:translate(-50%,50%);transition:.2s}
-.axis-cap{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);max-width:320px;margin:2px auto 0}
+.matrix .dotme{position:absolute;width:18px;height:18px;border-radius:50%;background:var(--fill);border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.25);transform:translate(-50%,50%);transition:.2s}
+.axis-cap{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);max-width:320px;margin:2px auto 0}
 
 /* timer */
 .timer{display:flex;align-items:center;gap:14px;margin-top:12px;padding:14px;border-radius:12px;background:var(--green-soft)}
 .timer .time{font-family:var(--serif);font-size:30px;color:var(--green-d);min-width:96px;text-align:center;font-variant-numeric:tabular-nums}
-.timer button{border:none;background:var(--green);color:#fff;border-radius:10px;padding:9px 16px;font-weight:600}
+.timer button{border:none;background:var(--fill);color:#fff;border-radius:10px;padding:9px 16px;font-weight:600}
 .timer button.ghost{background:transparent;color:var(--green-d);border:1px solid var(--green-l)}
 .breath{width:60px;height:60px;border-radius:50%;background:radial-gradient(circle,var(--green-l),var(--green));flex:0 0 auto}
 .breath.run{animation:breathe 8s ease-in-out infinite}
@@ -131,36 +152,37 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
 /* buttons / nav */
 .actions{display:flex;gap:10px;margin-top:22px;align-items:center}
 .btn{border:none;border-radius:12px;padding:13px 22px;font-weight:700;font-size:15px;transition:.2s}
-.btn-primary{background:var(--green);color:#fff;box-shadow:0 6px 16px rgba(58,90,64,.28)}
-.btn-primary:hover{background:var(--green-d)}
+.btn-primary{background:var(--fill);color:#fff;box-shadow:0 6px 16px rgba(58,90,64,.28)}
+.btn-primary:hover{background:var(--fill-h)}
 .btn-ghost{background:transparent;color:var(--green-d);border:1px solid var(--green-l)}
 .btn-ghost:hover{background:var(--green-soft)}
 .btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
 .grow{flex:1}
-.navbtns{position:fixed;left:0;right:0;bottom:0;z-index:25;background:linear-gradient(180deg,rgba(203,215,195,0),rgba(203,215,195,.9) 40%);padding:14px 16px calc(14px + env(safe-area-inset-bottom))}
+.navbtns{position:fixed;left:0;right:0;bottom:0;z-index:25;background:linear-gradient(180deg,transparent,var(--nav) 34%);padding:14px 16px calc(14px + env(safe-area-inset-bottom))}
+.navbtns .btn-ghost{background:var(--paper)}
 .navbtns-in{max-width:760px;margin:0 auto;display:flex;gap:10px}
 
 /* AI helper */
 .ai-btn{margin-top:18px;width:100%;border:1px dashed var(--green-l);background:var(--green-soft);color:var(--green-d);border-radius:12px;padding:12px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px}
-.ai-btn:hover{background:#e0e9d8}
-.ai-out{margin-top:12px;padding:14px 16px;border-radius:12px;background:#fbfbf5;border:1px solid var(--line);font-size:14.5px;white-space:pre-wrap;line-height:1.75}
-.ai-out .who{font-size:12px;color:var(--green-l);font-weight:700;letter-spacing:1px;margin-bottom:6px}
+.ai-btn:hover{background:var(--hover)}
+.ai-out{margin-top:12px;padding:14px 16px;border-radius:12px;background:var(--field);border:1px solid var(--line);font-size:14.5px;white-space:pre-wrap;line-height:1.75}
+.ai-out .who{font-size:12px;color:var(--accent);font-weight:700;letter-spacing:1px;margin-bottom:6px}
 .ai-loading{color:var(--muted);font-size:14px}
 .dots-anim::after{content:'';animation:dots 1.4s steps(4,end) infinite}
 @keyframes dots{0%{content:''}25%{content:'·'}50%{content:'··'}75%{content:'···'}}
 
 /* guided input + one-click suggestion */
-.guide{margin-top:14px;padding:12px 14px;border-radius:12px;background:#fbfbf5;border:1px solid var(--line)}
+.guide{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--field);border:1px solid var(--line)}
 .guide .gt{font-weight:700;font-size:13.5px;color:var(--green-d)}
 .guide-list{margin:8px 0 0;padding-left:18px}
 .guide-list li{font-size:13px;color:var(--muted);margin:3px 0}
 .oneclick-wrap{margin-top:16px}
-.oc-card{margin-top:12px;border:1px solid var(--green-l);border-radius:14px;overflow:hidden;background:#fbfbf5}
-.oc-card .oc-head{background:var(--green);color:#fff;padding:10px 14px;font-family:var(--serif);font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px}
+.oc-card{margin-top:12px;border:1px solid var(--green-l);border-radius:14px;overflow:hidden;background:var(--field)}
+.oc-card .oc-head{background:var(--fill);color:#fff;padding:10px 14px;font-family:var(--serif);font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px}
 .oc-sec{padding:12px 14px;border-top:1px solid var(--line)}
 .oc-sec:first-of-type{border-top:none}
-.oc-sec .oc-t{font-size:12.5px;font-weight:700;letter-spacing:1px;color:var(--green-l);display:flex;align-items:center;gap:6px}
-.oc-sec .oc-num{width:20px;height:20px;border-radius:50%;background:var(--green);color:#fff;display:inline-grid;place-items:center;font-size:11px;font-family:var(--sans)}
+.oc-sec .oc-t{font-size:12.5px;font-weight:700;letter-spacing:1px;color:var(--accent);display:flex;align-items:center;gap:6px}
+.oc-sec .oc-num{width:20px;height:20px;border-radius:50%;background:var(--fill);color:#fff;display:inline-grid;place-items:center;font-size:11px;font-family:var(--sans)}
 .oc-sec .oc-body{font-size:14.5px;color:var(--ink);margin-top:6px;line-height:1.7}
 .oc-sec .oc-body .em{color:var(--green-d);font-weight:600}
 .oc-sec .oc-sub{font-size:12.5px;color:var(--muted);margin-top:3px}
@@ -172,15 +194,16 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
 .hero .sub{color:var(--muted);font-size:15px;max-width:440px;margin:6px auto 0}
 .pillars{display:grid;gap:8px;margin:20px 0 4px;text-align:left}
 .pillar{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--ink)}
-.pillar .n{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700;margin-top:1px}
+.pillar .n{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:var(--fill);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700;margin-top:1px}
 
 /* modal */
-.modal-bg{position:fixed;inset:0;background:rgba(30,40,32,.5);z-index:60;display:grid;place-items:center;padding:18px}
-.modal{background:var(--paper);border-radius:18px;max-width:520px;width:100%;max-height:88vh;overflow:auto;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.modal{border:none;color:var(--ink);background:var(--paper);border-radius:18px;max-width:520px;width:calc(100% - 28px);max-height:88vh;overflow:auto;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.modal::backdrop{background:rgba(20,28,22,.55)}
+.prov{border:1px solid var(--line);border-radius:12px;padding:4px 14px 14px;margin-top:8px}
 .modal h3{margin:0 0 4px;color:var(--green-d)}
 .seg{display:flex;gap:6px;margin:10px 0 4px;flex-wrap:wrap}
-.seg button{border:1px solid var(--line);background:#fdfdf8;border-radius:9px;padding:7px 12px;font-size:13px;color:var(--muted)}
-.seg button.on{background:var(--green);color:#fff;border-color:var(--green)}
+.seg button{border:1px solid var(--line);background:var(--field);border-radius:9px;min-height:44px;padding:7px 12px;font-size:13px;color:var(--muted)}
+.seg button.on{background:var(--fill);color:#fff;border-color:var(--green)}
 .set-row{margin-top:12px}
 .set-row label{font-size:13px;font-weight:600;color:var(--ink);display:block;margin-bottom:4px}
 .set-row input{width:100%}
@@ -188,37 +211,38 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
 .divider{height:1px;background:var(--line);margin:16px 0}
 
 /* journal */
-.journal{background:#fbfbf5;border:1px solid var(--line);border-radius:14px;padding:20px}
+.journal{background:var(--field);border:1px solid var(--line);border-radius:14px;padding:20px}
 .journal h3{color:var(--green-d);border-bottom:1px solid var(--line);padding-bottom:6px;margin:18px 0 8px;font-size:17px}
 .journal h3:first-child{margin-top:0}
 .journal .je{margin:6px 0}
-.journal .jl{font-size:12.5px;color:var(--green-l);font-weight:700}
+.journal .jl{font-size:12.5px;color:var(--accent);font-weight:700}
 .journal .jv{font-size:14.5px;color:var(--ink);white-space:pre-wrap}
 .journal .jv.empty{color:var(--muted2);font-style:italic}
 .status{font-size:13px;margin-top:10px;color:var(--muted)}
 .status.ok{color:var(--green)}
 .status.err{color:var(--danger)}
-.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--green-d);color:#fff;padding:11px 20px;border-radius:999px;font-size:14px;z-index:80;box-shadow:0 8px 24px rgba(0,0,0,.25);animation:fade .3s}
+.toast{position:fixed;left:0;right:0;margin:0 auto;width:fit-content;max-width:88vw;bottom:96px;background:var(--fill-h);color:#fff;padding:11px 20px;border-radius:999px;font-size:14px;z-index:80;box-shadow:0 8px 24px rgba(0,0,0,.25);animation:fade .3s}
 .footer-note{text-align:center;font-size:12px;color:var(--muted2);margin-top:8px}
 
 /* ---------- tension, help, suggestions ---------- */
 .no-ai .needs-ai{display:none!important}
 .tension{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px}
-.tension button{border:1.5px solid var(--line);background:#fdfdf8;border-radius:12px;padding:9px 2px;font-size:12.5px;color:var(--muted);line-height:1.35}
+.tension button{border:1.5px solid var(--line);background:var(--field);border-radius:12px;padding:9px 2px;font-size:12.5px;color:var(--muted);line-height:1.35}
 .tension button b{display:block;font-family:var(--serif);font-size:18px;color:var(--green-d)}
-.tension button.on{background:var(--green);border-color:var(--green);color:#fff}
+.tension button.on{background:var(--fill);border-color:var(--green);color:#fff}
 .tension button.on b{color:#fff}
 .change{margin:14px auto 0;max-width:460px;font-size:14.5px;color:var(--green-d)}
-.care{border:1.5px solid var(--gold);background:#fbf6ea;border-radius:14px;padding:16px 18px;margin-bottom:16px;font-size:14.5px;color:var(--ink)}
+.screen .care{margin:14px 0 6px}
+.care{border:1.5px solid var(--gold);background:var(--care);border-radius:14px;padding:16px 18px;margin-bottom:16px;font-size:14.5px;color:var(--ink)}
 .care b{font-family:var(--serif)}
 .lines{display:grid;gap:8px;margin-top:10px}
-.lines a{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);background:#fdfdf8;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.4}
+.lines a{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.4}
 .lines a strong{font-family:var(--serif);font-size:20px;color:var(--green-d);min-width:52px}
 .ground{display:grid;gap:8px;margin:16px 0 6px;text-align:left}
-.ground button{display:flex;gap:12px;align-items:center;border:1.5px solid var(--line);background:#fdfdf8;border-radius:12px;padding:13px 14px;font-size:15px;color:var(--ink);text-align:left}
+.ground button{display:flex;gap:12px;align-items:center;border:1.5px solid var(--line);background:var(--field);border-radius:12px;padding:13px 14px;font-size:15px;color:var(--ink);text-align:left}
 .ground button::before{content:'';flex:0 0 auto;width:20px;height:20px;border-radius:50%;border:2px solid var(--green-l)}
 .ground button.on{background:var(--green-soft);border-color:var(--green)}
-.ground button.on::before{background:var(--green);border-color:var(--green)}
+.ground button.on::before{background:var(--fill);border-color:var(--green)}
 .past-row{display:flex;gap:6px;margin-bottom:6px;align-items:stretch}
 .past-row .past-item{margin:0;flex:1;min-width:0}
 .past-del{border:1px solid var(--line);background:transparent;border-radius:12px;color:var(--muted);font-size:12.5px;padding:0 12px;flex:0 0 auto}
@@ -237,7 +261,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
 .about[open] summary::after{content:' ▴'}
 .breath-stage{display:grid;place-items:center;padding:18px 0 6px}
 .qcircle{width:190px;height:190px;border-radius:50%;
-  background:radial-gradient(circle at 40% 35%,#9fb98f,var(--green));
+  background:radial-gradient(circle at 40% 35%,#5f7f55,#3a5a40);
   box-shadow:0 0 0 14px var(--green-soft),0 12px 30px rgba(43,65,48,.25);
   display:grid;place-items:center;color:#fff;font-family:var(--serif);font-size:24px;font-weight:700;
   transform:scale(.62);transition:transform 4s ease-in-out}
@@ -247,31 +271,43 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
 .qctl{display:flex;justify-content:center;gap:10px;margin-top:10px}
 .qctl button{border:1px solid var(--green-l);background:transparent;color:var(--green-d);border-radius:10px;padding:8px 18px;font-weight:600}
 .phrases{display:grid;gap:8px;margin-top:10px}
-.phrase{border:1.5px solid var(--line);background:#fdfdf8;border-radius:12px;padding:12px 14px;text-align:left;font-size:15px;color:var(--ink);font-family:var(--serif)}
+.phrase{border:1.5px solid var(--line);background:var(--field);border-radius:12px;padding:12px 14px;text-align:left;font-size:15px;color:var(--ink);font-family:var(--serif)}
 .phrase:hover{border-color:var(--green-l)}
 .phrase.on{border-color:var(--green);background:var(--green-soft)}
 .takeaway{margin:18px auto 6px;max-width:460px;padding:18px;border-radius:14px;background:var(--green-soft);
   border:1px dashed var(--green-l);font-family:var(--serif);font-size:19px;color:var(--green-d);line-height:1.6}
-@media (prefers-reduced-motion:reduce){.qcircle,.qcircle.in,.qcircle.out{transition:none}.breath.run{animation:none}}
+.past-del,.linkbtn,.qctl button,.timer button{min-height:44px}
+.step-h:focus{outline:none}
+:where(button,a,summary,input,textarea,[tabindex]):focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.icon-btn svg{display:block}
+@media(max-width:400px){.timer{flex-wrap:wrap;justify-content:center}.wrap{padding-left:12px;padding-right:12px}.card{padding:20px 16px}.flow-steps{gap:6px;font-size:13.5px}.flow-steps span{padding:5px 9px}.flow-steps i{display:none}}
+@media print{
+  html,body{background:#fff;color:#000}
+  .topbar,.navbtns,.actions,.tension,.q,.toast,.status,.change,.care{display:none!important}
+  .card,.journal{border:none;box-shadow:none;background:none;padding:0}.wrap{padding:0;max-width:none}
+  .journal .je{break-inside:avoid}.card *{color:#000!important}
+}
+@media (prefers-reduced-motion:reduce){.screen,.toast{animation:none}.qcircle,.qcircle.in,.qcircle.out{transition:none}.breath.run{animation:none}}
 </style>
 </head>
 <body>
 
 <!-- ===================== TOP BAR ===================== -->
-<div class="topbar">
+<header class="topbar">
   <div class="topbar-in">
     <div class="brand">
       <svg width="22" height="26" viewBox="0 0 22 26" aria-hidden="true"><g fill="#3a5a40"><ellipse cx="11" cy="23" rx="9" ry="2.6" opacity=".85"/><ellipse cx="11" cy="18" rx="7.4" ry="2.6" fill="#6f8f60"/><ellipse cx="11" cy="13.3" rx="5.6" ry="2.3"/><ellipse cx="11" cy="9.2" rx="4.1" ry="1.9" fill="#6f8f60"/><ellipse cx="11" cy="5.6" rx="2.7" ry="1.5"/></g></svg>
       鬆弛感・內在重建
     </div>
     <div class="spacer"></div>
-    <button class="icon-btn" id="btnHome" title="回首頁">⌂</button>
-    <button class="icon-btn" id="btnSettings" title="AI 與雲端設定">⚙</button>
+    <button class="icon-btn" id="btnHome" title="回首頁" aria-label="回首頁"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg></button>
+    <button class="icon-btn" id="btnSettings" title="設定與備份" aria-label="設定與備份"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg></button>
   </div>
-  <div class="rail" id="rail"></div>
-</div>
+  <nav class="rail" id="rail" aria-label="步驟"></nav>
+</header>
 
-<div class="wrap">
+<main class="wrap">
 
   <!-- shown when the person's own words suggest they may be in danger -->
   <div class="care hidden" id="careCard" role="status">
@@ -287,7 +323,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
   <!-- ===================== WELCOME ===================== -->
   <section class="screen" id="s-welcome">
     <div class="card hero">
-      <svg class="stones" width="120" height="130" viewBox="0 0 120 130" aria-hidden="true">
+      <svg class="stones" width="96" height="104" viewBox="0 0 120 130" aria-hidden="true">
         <ellipse cx="60" cy="122" rx="46" ry="6" fill="#3a5a40" opacity=".12"/>
         <ellipse cx="60" cy="110" rx="42" ry="12" fill="#8a9d7d"/>
         <ellipse cx="60" cy="90" rx="35" ry="11" fill="#6f8f60"/>
@@ -340,7 +376,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
       <p class="footer-note">
         資料來源：范俊娟《鬆弛感：當你內心有力量，才可以不討好、不內耗、不焦慮、不再委屈自己》（資深心理諮商師）。<br>
         本工具僅供自我省思與情緒整理，<b>非醫療或心理諮商服務，不能取代專業協助</b>。若你正經歷嚴重的情緒困擾，請尋求身心科醫師或心理師。<br>
-        紀錄只存在這個瀏覽器，清除瀏覽資料就會消失，可以在 ⚙ 匯出備份。使用 AI 或雲端儲存時，文字才會傳給你設定的服務。
+        紀錄只存在這個瀏覽器，清除瀏覽資料就會消失，可以在右上角的設定匯出備份。使用 AI 或雲端儲存時，文字才會傳給你設定的服務。
       </p>
     </div>
   </section>
@@ -349,9 +385,9 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
   <section class="screen hidden" id="s-q1">
     <div class="card">
       <div class="kicker">第 1 步 · 說出來</div>
-      <h2 class="stage-h">什麼事讓你緊繃？</h2>
+      <h2 tabindex="-1" class="stage-h step-h">什麼事讓你緊繃？</h2>
       <p class="lead">一句話就好，也可以不寫。點一點此刻的情緒——說出來，它就鬆了一點。</p>
-      <textarea id="q_situation" style="margin-top:14px" placeholder="例如：主管在會議上說我的提案想得太淺。"></textarea>
+      <textarea id="q_situation" aria-label="什麼事讓你緊繃" style="margin-top:14px" placeholder="例如：主管在會議上說我的提案想得太淺。"></textarea>
       <div class="chips" id="q_emotions"></div>
       <div class="q" id="tqLabel">現在有多緊？（可跳過）</div>
       <div class="tension" data-k="before" role="group" aria-labelledby="tqLabel"></div>
@@ -362,7 +398,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
   <section class="screen hidden" id="s-q2">
     <div class="card" style="text-align:center">
       <div class="kicker">第 2 步 · 安頓身體</div>
-      <h2 class="stage-h" id="restTitle">跟著圓圈呼吸</h2>
+      <h2 tabindex="-1" class="stage-h step-h" id="restTitle">跟著圓圈呼吸</h2>
       <p class="lead" id="restLead"></p>
       <div class="seg" id="restSeg" role="group" aria-label="選一種方式" style="justify-content:center">
         <button type="button" data-r="b60">呼吸 1 分鐘</button>
@@ -370,7 +406,8 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
         <button type="button" data-r="ground">看看四周</button>
       </div>
       <div class="breath-stage" id="breathBox">
-        <div class="qcircle" id="qCircle"><span id="qCue">準備</span></div>
+        <div class="sr" id="qSay" aria-live="polite"></div>
+        <div class="qcircle" id="qCircle" aria-hidden="true"><span id="qCue">準備</span></div>
         <div class="qtime" id="qTime">01:00</div>
         <div class="qctl"><button type="button" id="qPause">暫停</button></div>
       </div>
@@ -382,10 +419,10 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
   <section class="screen hidden" id="s-q3">
     <div class="card">
       <div class="kicker">第 3 步 · 換一句話</div>
-      <h2 class="stage-h">選一句，對自己說</h2>
+      <h2 tabindex="-1" class="stage-h step-h">選一句，對自己說</h2>
       <p class="lead">點一句最有感覺的；想用自己的話，直接改下面的文字。</p>
       <div class="phrases" id="qPhrases"></div>
-      <textarea id="q_sentence" style="margin-top:12px;min-height:64px" placeholder="或寫下你自己的一句話"></textarea>
+      <textarea id="q_sentence" aria-label="對自己說的一句話" style="margin-top:12px;min-height:64px" placeholder="或寫下你自己的一句話"></textarea>
       <button class="ai-btn needs-ai" type="button" id="btnQuickAI">🌿 請 AI 依我的狀況寫一句</button>
     </div>
   </section>
@@ -394,7 +431,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
   <section class="screen hidden" id="s-qdone">
     <div class="card hero">
       <div class="kicker">完成 · 鬆了一口氣</div>
-      <h2 class="stage-h">你剛剛好好照顧了自己</h2>
+      <h2 tabindex="-1" class="stage-h step-h">你剛剛好好照顧了自己</h2>
       <div class="takeaway" id="qTake"></div>
       <div class="q" id="tdLabel">現在呢？有多緊？</div>
       <div class="tension" data-k="after" role="group" aria-labelledby="tdLabel"></div>
@@ -406,8 +443,10 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
       </div>
       <div class="actions" style="margin-top:10px">
         <button class="btn btn-ghost grow" id="btnGoDeep">想更深入：走完整五階 →</button>
-        <button class="btn btn-ghost" id="btnQuickCopy">複製</button>
-        <button class="btn btn-ghost" id="btnQuickDl">下載</button>
+      </div>
+      <div class="actions" style="margin-top:10px">
+        <button class="btn btn-ghost grow" id="btnQuickCopy">複製</button>
+        <button class="btn btn-ghost grow" id="btnQuickDl">下載</button>
       </div>
     </div>
   </section>
@@ -416,7 +455,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
   <section class="screen hidden" id="s-event" data-step="0">
     <div class="card">
       <div class="kicker">起點 · 刺激</div>
-      <h2 class="stage-h">此刻，是什麼事讓你緊繃？</h2>
+      <h2 tabindex="-1" class="stage-h step-h">此刻，是什麼事讓你緊繃？</h2>
       <p class="lead">先把「外界事件」放到眼前。看清它，是鬆弛的第一步。</p>
 
       <div class="guide">
@@ -436,7 +475,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
       <div class="chips" id="ev_emotions"></div>
       <button class="ai-btn" type="button" id="btnDetectEmo" style="margin-top:10px">🌿 依描述，幫我找出情緒</button>
       <div style="display:flex;gap:8px;margin-top:8px">
-        <input type="text" id="ev_customEmo" placeholder="補一個沒列到的情緒…" style="flex:1">
+        <input type="text" id="ev_customEmo" aria-label="補一個情緒" placeholder="補一個沒列到的情緒…" style="flex:1">
         <button class="btn btn-ghost" type="button" id="btnAddEmo" style="padding:11px 16px">＋ 加入</button>
       </div>
 
@@ -460,7 +499,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
   <section class="screen hidden" id="s-locate" data-step="1">
     <div class="card">
       <div class="kicker">定位 · 動態平衡</div>
-      <h2 class="stage-h">你現在落在哪一格？</h2>
+      <h2 tabindex="-1" class="stage-h step-h">你現在落在哪一格？</h2>
       <p class="lead">真正的鬆弛＝內在平和 × 外部從容應對。移動下面兩條軸，標出你此刻的位置。</p>
 
       <div class="matrix" id="matrix">
@@ -475,11 +514,11 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
 
       <div class="slider-row">
         <div class="rowtop"><span>內在平和</span><span class="val" id="v_inner">50</span></div>
-        <input type="range" id="s_inner" min="0" max="100" value="50">
+        <input type="range" id="s_inner" aria-label="內在平和" min="0" max="100" value="50">
       </div>
       <div class="slider-row">
         <div class="rowtop"><span>外部從容應對</span><span class="val" id="v_outer">50</span></div>
-        <input type="range" id="s_outer" min="0" max="100" value="50">
+        <input type="range" id="s_outer" aria-label="外部從容應對" min="0" max="100" value="50">
       </div>
       <div class="readout" id="matrixRead">移動滑桿以定位。</div>
 
@@ -494,7 +533,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
   <section class="screen hidden" id="s-stage1" data-step="2">
     <div class="card">
       <div class="kicker">第一階</div>
-      <h2 class="stage-h">改寫內在劇本</h2>
+      <h2 tabindex="-1" class="stage-h step-h">改寫內在劇本</h2>
       <p class="lead">你是命運的囚徒，還是苦難的行者？劇本決定了你怎麼看這件事。</p>
 
       <div class="q">面對這件事，你心裡的劇本比較像哪一種？</div>
@@ -524,16 +563,16 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
   <section class="screen hidden" id="s-stage2" data-step="3">
     <div class="card">
       <div class="kicker">第二階</div>
-      <h2 class="stage-h">重建內在角色</h2>
+      <h2 tabindex="-1" class="stage-h step-h">重建內在角色</h2>
       <p class="lead">母親角色（感性／軟性）與父親角色（規則／硬性）——評估兩者能量，補齊低的一方。</p>
 
       <div class="slider-row">
         <div class="rowtop"><span>🫧 母親角色能量（感性）</span><span class="val" id="v_mother">50</span></div>
-        <input type="range" id="s_mother" min="0" max="100" value="50">
+        <input type="range" id="s_mother" aria-label="母親角色能量（感性）" min="0" max="100" value="50">
       </div>
       <div class="slider-row">
         <div class="rowtop"><span>🧱 父親角色能量（規則）</span><span class="val" id="v_father">50</span></div>
-        <input type="range" id="s_father" min="0" max="100" value="50">
+        <input type="range" id="s_father" aria-label="父親角色能量（規則）" min="0" max="100" value="50">
       </div>
       <div class="readout" id="roleRead">移動滑桿，看看要補哪一邊。</div>
 
@@ -553,7 +592,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
   <section class="screen hidden" id="s-stage3" data-step="4">
     <div class="card">
       <div class="kicker">第三階</div>
-      <h2 class="stage-h">重組內在語言</h2>
+      <h2 tabindex="-1" class="stage-h step-h">重組內在語言</h2>
       <p class="lead">安裝情緒的「暫停閥門」：把刺激、情緒、想法拆開，別讓情緒直接變成對自己的攻擊。</p>
 
       <label class="fld"><span class="q">刺激（外界事件）</span>
@@ -584,7 +623,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
   <section class="screen hidden" id="s-stage4" data-step="5">
     <div class="card">
       <div class="kicker">第四階</div>
-      <h2 class="stage-h">撕掉標籤</h2>
+      <h2 tabindex="-1" class="stage-h step-h">撕掉標籤</h2>
       <p class="lead">別人的評價，不是你的聖旨。標籤反映的，往往是「他人的需求」。</p>
 
       <label class="fld"><span class="q">這件事裡，你被貼上什麼標籤？</span>
@@ -604,7 +643,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
   <section class="screen hidden" id="s-stage5" data-step="6">
     <div class="card">
       <div class="kicker">第五階</div>
-      <h2 class="stage-h">終止耗能關係</h2>
+      <h2 tabindex="-1" class="stage-h step-h">終止耗能關係</h2>
       <p class="lead">關係的內耗，源於製造對立感。用化解對立的三步，把能量收回來。</p>
 
       <label class="fld"><span class="q">① 釐清需求</span>
@@ -622,7 +661,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
   <section class="screen hidden" id="s-external" data-step="7">
     <div class="card">
       <div class="kicker">外化力量</div>
-      <h2 class="stage-h">讓鬆弛感落地生根</h2>
+      <h2 tabindex="-1" class="stage-h step-h">讓鬆弛感落地生根</h2>
       <p class="lead">從思維重構到行為實踐——把這份鬆弛，變成面對現實的四個動作。</p>
 
       <div class="q">① 反脆弱：像乒乓球，不像玻璃杯</div>
@@ -637,11 +676,11 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
       <p class="hint">慾望是油門，理性是剎車。兩者失衡都會出事——你現在偏哪邊？</p>
       <div class="slider-row">
         <div class="rowtop"><span>🏎️ 慾望（油門）</span><span class="val" id="v_desire">50</span></div>
-        <input type="range" id="s_desire" min="0" max="100" value="50">
+        <input type="range" id="s_desire" aria-label="慾望（油門）" min="0" max="100" value="50">
       </div>
       <div class="slider-row">
         <div class="rowtop"><span>🛑 理性（剎車）</span><span class="val" id="v_reason">50</span></div>
-        <input type="range" id="s_reason" min="0" max="100" value="50">
+        <input type="range" id="s_reason" aria-label="理性（剎車）" min="0" max="100" value="50">
       </div>
       <div class="readout" id="driveRead">平衡理智與慾望，坦然面對不完美。</div>
 
@@ -656,16 +695,17 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
   <section class="screen hidden" id="s-journal" data-step="8">
     <div class="card">
       <div class="kicker">收束 · 由內而外</div>
-      <h2 class="stage-h">你的鬆弛手記</h2>
+      <h2 tabindex="-1" class="stage-h step-h">你的鬆弛手記</h2>
       <p class="lead">當你不再向外索取，由內而外的力量，將讓你勢不可擋。這是你今天走過的路。</p>
       <div class="journal" id="journalBody"></div>
       <div class="q" id="tjLabel">走到這裡，現在有多緊？</div>
       <div class="tension" data-k="after" role="group" aria-labelledby="tjLabel"></div>
       <div class="change" data-change aria-live="polite"></div>
 
-      <div class="actions">
+      <div class="actions" style="flex-wrap:wrap">
         <button class="btn btn-primary grow" id="btnDownload">下載手記</button>
         <button class="btn btn-ghost" id="btnCopy">複製</button>
+        <button class="btn btn-ghost" id="btnPrint">列印</button>
         <button class="btn btn-ghost" id="btnCloud">存到雲端</button>
       </div>
       <div class="status" id="cloudStatus"></div>
@@ -680,7 +720,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
     </div>
   </section>
 
-</div><!-- /wrap -->
+</main><!-- /wrap -->
 
 <!-- ===================== BOTTOM NAV ===================== -->
 <div class="navbtns hidden" id="navbar">
@@ -691,9 +731,8 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
 </div>
 
 <!-- ===================== SETTINGS MODAL ===================== -->
-<div class="modal-bg hidden" id="settingsModal">
-  <div class="modal">
-    <h3>AI 陪伴與雲端設定</h3>
+<dialog class="modal" id="settingsModal" aria-labelledby="setTitle">
+    <h3 id="setTitle">設定與備份</h3>
     <p class="small">沒有設定 AI 也能使用全部功能，建議會改用內建的內容。金鑰只存在這個瀏覽器，只用來連到你選的 AI；按下 AI 按鈕時，你寫的內容會傳給那個服務。</p>
 
     <div class="set-row">
@@ -704,25 +743,35 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
         <button data-p="nvidia">NVIDIA</button>
         <button data-p="claude">Claude</button>
       </div>
-      <p class="small">若首選失敗，會自動嘗試其他已填金鑰的服務。</p>
+      <p class="small">打勾的是已填金鑰的服務。首選連不上時，會自動改用其他已填的。</p>
     </div>
 
     <div class="divider"></div>
 
-    <div class="set-row"><label>Google Gemini API Key</label><input type="password" autocomplete="off" id="k_gemini" placeholder="AIza..."></div>
-    <div class="set-row"><label>模型</label><input type="text" id="m_gemini" placeholder="gemini-3.8-flash"></div>
+    <div class="prov" data-p="gemini">
+    <div class="set-row"><label for="k_gemini">Google Gemini API Key</label><input type="password" autocomplete="off" id="k_gemini" placeholder="AIza..."></div>
+    <div class="set-row"><label for="m_gemini">模型</label><input type="text" id="m_gemini" placeholder="gemini-3.8-flash"></div>
+    </div>
 
-    <div class="set-row"><label>OpenAI (ChatGPT) API Key</label><input type="password" autocomplete="off" id="k_openai" placeholder="sk-..."></div>
-    <div class="set-row"><label>模型</label><input type="text" id="m_openai" placeholder="gpt-6-luna"></div>
+    <div class="prov" data-p="openai">
+    <div class="set-row"><label for="k_openai">OpenAI (ChatGPT) API Key</label><input type="password" autocomplete="off" id="k_openai" placeholder="sk-..."></div>
+    <div class="set-row"><label for="m_openai">模型</label><input type="text" id="m_openai" placeholder="gpt-6-luna"></div>
+    </div>
 
-    <div class="set-row"><label>NVIDIA API Key</label><input type="password" autocomplete="off" id="k_nvidia" placeholder="nvapi-..."></div>
-    <div class="set-row"><label>模型</label><input type="text" id="m_nvidia" placeholder="meta/llama-3.3-70b-instruct"></div>
+    <div class="prov" data-p="nvidia">
+    <div class="set-row"><label for="k_nvidia">NVIDIA API Key</label><input type="password" autocomplete="off" id="k_nvidia" placeholder="nvapi-..."></div>
+    <div class="set-row"><label for="m_nvidia">模型</label><input type="text" id="m_nvidia" placeholder="meta/llama-3.3-70b-instruct"></div>
+    </div>
 
-    <div class="set-row"><label>Anthropic (Claude) API Key</label><input type="password" autocomplete="off" id="k_claude" placeholder="sk-ant-..."></div>
-    <div class="set-row"><label>模型</label><input type="text" id="m_claude" placeholder="claude-sonnet-5-6"></div>
+    <div class="prov" data-p="claude">
+    <div class="set-row"><label for="k_claude">Anthropic (Claude) API Key</label><input type="password" autocomplete="off" id="k_claude" placeholder="sk-ant-..."></div>
+    <div class="set-row"><label for="m_claude">模型</label><input type="text" id="m_claude" placeholder="claude-sonnet-5-6"></div>
+    </div>
+
+    <div class="actions" style="margin-top:10px"><button class="btn btn-ghost" type="button" id="btnTest">測試連線</button><span class="small" id="testOut" role="status"></span></div>
 
     <div class="divider"></div>
-    <div class="set-row"><label>雲端儲存網址（Google Apps Script Web App URL）</label><input type="text" id="k_gas" placeholder="https://script.google.com/macros/s/…/exec"></div>
+    <div class="set-row"><label for="k_gas">雲端儲存網址（Google Apps Script Web App URL）</label><input type="text" id="k_gas" placeholder="https://script.google.com/macros/s/…/exec"></div>
     <p class="small">用來把手記文字存到你的 Google Sheet。留空則只存本機。</p>
 
     <div class="divider"></div>
@@ -739,8 +788,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
       <button class="btn btn-primary grow" id="btnSaveSettings">儲存設定</button>
       <button class="btn btn-ghost" id="btnCloseSettings">關閉</button>
     </div>
-  </div>
-</div>
+</dialog>
 
 <script>
 /* =========================================================
@@ -959,9 +1007,9 @@ function persistCfg(){localStorage.setItem('zsb_settings',JSON.stringify(CFG));}
 function buildRail(){
   const rail=$('#rail'); rail.innerHTML='';
   cur().rail.forEach((r,i)=>{
-    const el=document.createElement('div');
+    const el=document.createElement('button'); el.type='button';
     el.className='rail-step'; el.dataset.i=i;
-    el.innerHTML=`<div class="dot">${r.ic}</div><div class="lbl">${r.k}</div>`;
+    el.innerHTML=`<div class="dot" aria-hidden="true">${r.ic}</div><div class="lbl">${r.k}</div>`;
     el.onclick=()=>{ if(i<=maxReached) goStep(i); };
     rail.appendChild(el);
   });
@@ -971,16 +1019,22 @@ function paintRail(){
   $$('#rail .rail-step').forEach((el,i)=>{
     el.classList.toggle('active',i===stepIndex);
     el.classList.toggle('done',i<stepIndex);
+    el.disabled=i>maxReached;
+    if(i===stepIndex){
+      el.setAttribute('aria-current','step');
+      const r=$('#rail'); r.scrollLeft=el.offsetLeft-r.offsetLeft-(r.clientWidth-el.offsetWidth)/2;   // nine steps do not fit a phone
+    }else el.removeAttribute('aria-current');
   });
 }
 function makeChip(name){
   const c=document.createElement('button');
   c.className='chip'; c.textContent=name; c.type='button';
-  if(S.event.emotions.includes(name)) c.classList.add('on');
+  const paint=()=>{const on=S.event.emotions.includes(name);c.classList.toggle('on',on);c.setAttribute('aria-pressed',on);};
+  paint();
   c.onclick=()=>{
     const arr=S.event.emotions; const idx=arr.indexOf(name);
     if(idx>=0)arr.splice(idx,1); else arr.push(name);
-    c.classList.toggle('on'); persist();
+    paint(); persist();
   };
   return c;
 }
@@ -1000,6 +1054,7 @@ function paintBreath(){
   const p=br.t%10, inPh=p<4, rem=inPh?4-p:10-p;   // 吸 4 秒、吐 6 秒
   const c=$('#qCircle'); c.classList.toggle('in',inPh); c.classList.toggle('out',!inPh);
   $('#qCue').textContent=(inPh?'吸氣':'吐氣')+' '+rem;
+  if(p===0||p===4) $('#qSay').textContent=inPh?'吸氣':'吐氣';   // once per breath, not every second
   $('#qTime').textContent='剩下 '+fmt(br.len-br.t);
 }
 function startBreath(){
@@ -1094,9 +1149,12 @@ function paintActs(){ $$('#qActs .chip').forEach(b=>{const on=b.textContent===S.
 
 /* ---------- when words sound dangerous ---------- */
 const DANGER=/想死|去死|不想活|活不下去|不想再活|自殺|輕生|自殘|傷害自己|割腕|結束生命|結束自己|了結自己|想消失|不在了比較好|活著沒(?:有)?意(?:思|義)/;
-function checkCare(){
+function checkCare(near){
   const texts=[S.event,S.st1,S.st2,S.st3,S.st4,S.st5,S.ex].flatMap(o=>Object.values(o)).flat().filter(v=>typeof v==='string');
-  $('#careCard').classList.toggle('hidden',!texts.some(t=>DANGER.test(t)));
+  const card=$('#careCard'), show=texts.some(t=>DANGER.test(t));
+  // appear right under what was just typed, without pushing the writing away
+  if(show&&near&&card.classList.contains('hidden')) (near.closest('label')||near).after(card);
+  card.classList.toggle('hidden',!show);
 }
 
 /* ---------- built-in suggestions ---------- */
@@ -1170,7 +1228,7 @@ function ensureEmotionChip(name){
 function selectEmotion(name){
   name=String(name).trim(); if(!name) return;
   if(!S.event.emotions.includes(name)) S.event.emotions.push(name);
-  ensureEmotionChip(name).classList.add('on'); persist();
+  const c=ensureEmotionChip(name); c.classList.add('on'); c.setAttribute('aria-pressed',true); persist();
 }
 function addCustomEmotion(){
   const inp=$('#ev_customEmo'); const v=inp.value.trim(); if(!v) return;
@@ -1217,7 +1275,7 @@ function mountAI(containerId, stageKey, label){
       out.innerHTML=`<div class="who">AI 陪伴 · ${providerName(CFG.provider)}</div>${escapeHtml(txt)}`;
     }catch(err){
       if(S!==mine) return;
-      out.innerHTML=`<div class="who">連線問題</div>${escapeHtml(err.message||String(err))}\n\n請點右上角 ⚙ 檢查金鑰，或稍後再試。`;
+      out.innerHTML=`<div class="who">連線問題</div>${escapeHtml(err.message||String(err))}\n\n請點右上角的設定 檢查金鑰，或稍後再試。`;
     }finally{btn.disabled=false;}
   };
 }
@@ -1249,7 +1307,7 @@ const MAX_OUT=4000;
 async function askRawAI(prompt, system){
   const order=[CFG.provider, ...['gemini','openai','nvidia','claude'].filter(p=>p!==CFG.provider)]
               .filter(p=>CFG[p] && CFG[p].key);
-  if(order.length===0) throw new Error('尚未設定任何 AI 金鑰。請點右上角 ⚙ 填入至少一組。');
+  if(order.length===0) throw new Error('尚未設定任何 AI 金鑰。請點右上角的設定 填入至少一組。');
   let lastErr;
   for(const p of order){
     try{
@@ -1333,7 +1391,7 @@ async function generateOneClick(){
     const data=parseOneClick(raw);
     if(!data){ out.innerHTML=`<div class="ai-out"><div class="who">建議</div>${escapeHtml(raw)}</div>`; }
     else { S.ai.oneclick=data; persist(); renderOneClick(data); }
-  }catch(err){ if(S===mine) local('AI 連不上，先給你內建的建議。可到 ⚙ 檢查金鑰。'); }
+  }catch(err){ if(S===mine) local('AI 連不上，先給你內建的建議。可到設定檢查金鑰。'); }
   finally{ btn.disabled=false; btn.innerHTML=orig; }
 }
 function parseOneClick(raw){
@@ -1388,7 +1446,9 @@ function show(id){
   $$('.screen').forEach(s=>s.classList.add('hidden'));
   $('#'+id).classList.remove('hidden');
   $('#s-welcome').classList.add('hidden');
-  window.scrollTo({top:0,behavior:'smooth'});
+  window.scrollTo({top:0});
+  $('main').prepend($('#careCard'));   // still in view on the next step
+  const h=$('#'+id+' .step-h'); if(h) h.focus({preventScroll:true});   // so a screen reader starts at the new step
 }
 function goStep(i){
   const screens=cur().screens;
@@ -1396,7 +1456,7 @@ function goStep(i){
   maxReached=Math.max(maxReached,stepIndex);
   const id=screens[stepIndex];
   show(id);
-  paintRail();
+  $('#rail').classList.remove('hidden'); paintRail();
   $('#btnPrev').style.visibility = stepIndex===0?'hidden':'visible';
   const last = stepIndex===screens.length-1;
   S.step=stepIndex; if(last) S.done=true;
@@ -1427,8 +1487,8 @@ function goWelcome(){
   $$('.screen').forEach(s=>s.classList.add('hidden'));
   $('#s-welcome').classList.remove('hidden');
   $('#navbar').classList.add('hidden');
-  $$('#rail .rail-step').forEach(el=>el.classList.remove('active','done'));
-  window.scrollTo({top:0,behavior:'smooth'});
+  $('#rail').classList.add('hidden'); $('#careCard').classList.add('hidden');
+  window.scrollTo({top:0});
   const c=currentStored(); $('#resumeWrap').classList.toggle('hidden',!c||normalize(c).done);
   renderPast();
 }
@@ -1669,7 +1729,7 @@ async function importBackup(file){
 }
 async function saveCloud(){
   const st=$('#cloudStatus');
-  if(!CFG.gas){st.className='status err';st.textContent='尚未設定雲端網址。請點 ⚙ 貼上 Google Apps Script 的 Web App 網址。';return;}
+  if(!CFG.gas){st.className='status err';st.textContent='尚未設定雲端網址。請到右上角的設定貼上 Google Apps Script 的 Web App 網址。';return;}
   st.className='status';st.textContent='儲存中…';
   try{
     const r=await fetch(CFG.gas,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},
@@ -1682,31 +1742,52 @@ async function saveCloud(){
 
 /* ---------- settings modal ---------- */
 function openSettings(){
-  $('#settingsModal').classList.remove('hidden');
-  $$('#providerSeg button').forEach(b=>b.classList.toggle('on',b.dataset.p===CFG.provider));
+  pickedProvider=CFG.provider; $('#testOut').textContent='';
   $('#k_gemini').value=CFG.gemini.key; $('#m_gemini').value=CFG.gemini.model;
   $('#k_openai').value=CFG.openai.key; $('#m_openai').value=CFG.openai.model;
   $('#k_nvidia').value=CFG.nvidia.key; $('#m_nvidia').value=CFG.nvidia.model;
   $('#k_claude').value=CFG.claude.key; $('#m_claude').value=CFG.claude.model;
   $('#k_gas').value=CFG.gas;
+  paintProviders(); $('#settingsModal').showModal();
+}
+let pickedProvider='gemini';
+function paintProviders(){
+  $$('#providerSeg button').forEach(b=>{
+    const p=b.dataset.p,on=p===pickedProvider;
+    b.classList.toggle('on',on); b.setAttribute('aria-pressed',on);
+    b.textContent=providerName(p)+($('#k_'+p).value.trim()?' ✓':'');
+  });
+  $$('.prov').forEach(x=>x.classList.toggle('hidden',x.dataset.p!==pickedProvider));
+}
+async function testProvider(){
+  const p=pickedProvider,out=$('#testOut'),kept=CFG[p],btn=$('#btnTest');
+  const trial={key:$('#k_'+p).value.trim(),model:$('#m_'+p).value.trim()||SETTINGS_DEFAULT[p].model};
+  if(!trial.key){ out.textContent='請先填入金鑰'; return; }
+  btn.disabled=true; out.textContent='連線中…';
+  try{
+    CFG[p]=trial; const call=CALL[p]('請只回覆：好','只回覆一個字。',MAX_OUT); CFG[p]=kept;   // the key is read before the first await
+    const t=await call; out.textContent=t.trim()?'✓ 連線成功':'連上了，但沒有收到內容';
+  }catch(e){ out.textContent='連不上：'+(e instanceof TypeError?'網路或瀏覽器擋住了這個服務':String(e.message||e).slice(0,120)); }
+  finally{ CFG[p]=kept; btn.disabled=false; }
 }
 function saveSettings(){
+  CFG.provider=pickedProvider;
   CFG.gemini={key:$('#k_gemini').value.trim(),model:$('#m_gemini').value.trim()||SETTINGS_DEFAULT.gemini.model};
   CFG.openai={key:$('#k_openai').value.trim(),model:$('#m_openai').value.trim()||SETTINGS_DEFAULT.openai.model};
   CFG.nvidia={key:$('#k_nvidia').value.trim(),model:$('#m_nvidia').value.trim()||SETTINGS_DEFAULT.nvidia.model};
   CFG.claude={key:$('#k_claude').value.trim(),model:$('#m_claude').value.trim()||SETTINGS_DEFAULT.claude.model};
   CFG.gas=$('#k_gas').value.trim();
-  persistCfg(); paintAI(); $('#settingsModal').classList.add('hidden'); toast('設定已儲存');
+  persistCfg(); paintAI(); $('#settingsModal').close(); toast('設定已儲存');
 }
 
 /* ---------- util ---------- */
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 let toastT;
-function toast(msg){let t=$('#toast');if(t)t.remove();t=document.createElement('div');t.id='toast';t.className='toast';t.textContent=msg;document.body.appendChild(t);clearTimeout(toastT);toastT=setTimeout(()=>t.remove(),1900);}
+function toast(msg){let t=$('#toast');if(t)t.remove();t=document.createElement('div');t.id='toast';t.className='toast';t.setAttribute('role','status');t.textContent=msg;document.body.appendChild(t);clearTimeout(toastT);toastT=setTimeout(()=>t.remove(),2600);}
 
 /* ---------- wire everything ---------- */
 function bindInputs(){
-  const bind=(sel,fn)=>{const el=$(sel);if(el)el.addEventListener('input',()=>{fn(el.value);persist();checkCare();});};
+  const bind=(sel,fn)=>{const el=$(sel);if(el)el.addEventListener('input',()=>{fn(el.value);persist();checkCare(el);});};
   bind('#ev_situation',v=>S.event.situation=v);
   bind('#q_situation',v=>S.event.situation=v);
   bind('#q_sentence',v=>{S.st1.new=v; if(v)S.st1.script='walker'; $$('#qPhrases .phrase').forEach(b=>b.classList.toggle('on',b.textContent===v));});
@@ -1764,15 +1845,18 @@ function init(){
 
   // settings
   $('#btnSettings').onclick=openSettings;
-  $('#btnCloseSettings').onclick=()=>$('#settingsModal').classList.add('hidden');
+  $('#btnCloseSettings').onclick=()=>$('#settingsModal').close();
+  $('#btnTest').onclick=testProvider;
+  ['gemini','openai','nvidia','claude'].forEach(p=>$('#k_'+p).addEventListener('input',paintProviders));
   $('#btnSaveSettings').onclick=saveSettings;
-  $('#settingsModal').onclick=e=>{if(e.target===$('#settingsModal'))$('#settingsModal').classList.add('hidden');};
-  $$('#providerSeg button').forEach(b=>b.onclick=()=>{CFG.provider=b.dataset.p;$$('#providerSeg button').forEach(x=>x.classList.toggle('on',x===b));});
+  $('#settingsModal').onclick=e=>{if(e.target===$('#settingsModal'))$('#settingsModal').close();};
+  $$('#providerSeg button').forEach(b=>b.onclick=()=>{pickedProvider=b.dataset.p;$('#testOut').textContent='';paintProviders();});
 
   // journal
   $('#btnDownload').onclick=download;
   $('#btnCloud').onclick=saveCloud;
   $('#btnCopy').onclick=$('#btnQuickCopy').onclick=copyJournal;
+  $('#btnPrint').onclick=()=>window.print();
   $('#btnExport').onclick=exportBackup;
   $('#btnImport').onclick=()=>$('#importFile').click();
   $('#importFile').onchange=e=>{ const file=e.target.files[0]; e.target.value=''; if(file) importBackup(file); };
